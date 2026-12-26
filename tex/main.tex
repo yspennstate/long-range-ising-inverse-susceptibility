@@ -1,0 +1,670 @@
+\pdfgentounicode=1
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{microtype}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=2em
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calV}{\mathcal{V}}
+\newcommand{\calT}{\mathcal{T}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calJ}{\mathcal{J}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calO}{\mathcal{O}}
+\newcommand{\calI}{\mathcal{I}}
+\newcommand{\calE}{\mathcal{E}}
+
+\title{The Cubic Tail of Inverse Susceptibility, Cauchy-Exponent Cancellations, and Higher-Order Expansion Laws in Long-Range Ising Magnets}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For ferromagnetic Ising models on $\Z^d$ with power-law bonds $K(x) \sim \kappa |x|^{-d-\alpha}$ ($\alpha > 0$) and arbitrary finite zero-field susceptibility $\chi < \infty$, we prove that the off-site inverse covariance satisfies $Q(x) = -K(x) - \frac{u_4^2}{6\chi^2} K(x)^3 + O_\eta(r^{-3(d+\alpha)-\eta})$, establish minimum-image torus scattering and missing-bond bias limits, and determine the subleading ordinary two-point coefficient, whose sign reverses across $\alpha = 1$. At the three-dimensional Cauchy exponent ($d = 3, \alpha = 1$), we derive directional expansions of the spin covariance through $r^{-16}$ and inverse kernel through $r^{-17}$, prove that strictly positive finite cores can cancel all six spin corrections while a strictly positive $r^{-14}$ inverse correction persists, establish sharp fifth-order vertex cusps and exact $r^{-17}$ cancellation alongside logarithmic remainders at $\alpha = 1/2, 3/2$, recover the sixth cumulant from spatially restricted four-spin data, and give finite-spin tests and a programmable magnetic tunnel junction protocol.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+In a ferromagnetic lattice Ising model with summable long-range pair interactions $K(x) = \beta J(x) \ge 0$ decaying algebraically as $\kappa |x|^{-p}$ ($p = d + \alpha$, $\alpha > 0$) at fixed finite zero-field susceptibility $\chi = \sum_x G(x) < \infty$, the leading spatial decay of the spin covariance $G(x) = \langle \sigma_0 \sigma_x \rangle$ is given by the Shiba asymptotic $G(x) \sim \chi^2 K(x)$ established rigorously by Aoun~\cite{Aoun21} and refined with an unspecified power-saving relative error and fractional Gaussian free-field scaling limits by Gunaratnam and Panis~\cite{GunaratnamPanis23}. For spread-out interactions near criticality in high dimensions, random-walk and lace-expansion representations control the direct correlation kernel in work of Y.~Liu~\cite{LiuY25}, Duminil-Copin, Markar, Panis, and Slade~\cite{DuminilCopinEtAl26}, and Y.~Liu and Slade~\cite{LiuSlade26}; subcritical low-temperature plus-phase cluster expansions were developed by Affonso, Bissacot, Maia, Rodrigues, and Welsch~\cite{AffonsoEtAl25}; finite-volume torus plateaus and normal approximations were analyzed by Liu, Panis, and Slade~\cite{LiuPanisSlade25} and Liu, Shao, Xie, and Xu~\cite{LiuShaoXieXu26}; quantitative boundary sensitivity in disordered two-dimensional models was studied by Dario, Harel, and Peled~\cite{DarioHarelPeled24}; improved Hamiltonians and higher cumulants were investigated by Pelissetto and Vicari~\cite{PelissettoVicari02} and Pan et al.~\cite{PanEtAl13}; regularized lattice sums and singular Euler--Maclaurin expansions were developed by Buchheit and Ke{\ss}ler~\cite{BuchheitKessler21}, Buchheit, Busse, and Gutendorf~\cite{BuchheitBusseGutendorf24}, and Buchheit and Busse~\cite{BuchheitBusse26}; Lee--Yang stability theory was unified by Borcea and Br\"and\'en~\cite{BorceaBranden09}; and FPGA-actuated stochastic perpendicular magnetic tunnel junctions (pMTJs) were demonstrated by Dubovskiy et al.~\cite{DubovskiyEtAl24}.
+
+None of these results identifies the exact spatial tail of the inverse covariance (direct correlation residual) $D(x) = Q(x) + K(x)$ after cancellation of the bare interaction $K(x)$ at fixed finite susceptibility without smallness or spread-out hypotheses on the core, nor resolves the competition between ordinary spin corrections, amputated four-point vertices, sixth cumulants, and finite-size minimum-image torus biases in three dimensions.
+
+We resolve these questions with proofs, ARB certificates, exact finite-spin and lattice-sum checks, and cluster Monte Carlo estimates:
+\begin{itemize}
+\item \textbf{Uniform hierarchy and cubic inverse tail (Lemma~\ref{lem:hierarchy}, Theorem~\ref{thm:cubic}).} Using random-current switching, dyadic shell interpolation without a closure assumption, and a connected bridgeless decomposition of the covariance Taylor polynomial, we prove $Q \in \ell^1$, $D(x) = O(r^{-3p})$, and $Q(x) = -K(x) - \frac{u_4^2}{6\chi^2} K(x)^3 + O_\eta(r^{-3p-\eta})$ for any ferromagnetic interaction with $\chi < \infty$ (no small-core restriction).
+\item \textbf{Finite-size scattering, ordinary sign reversal, and missing-bond bias (Theorems~\ref{thm:torus}--\ref{thm:missing}, Corollary~\ref{cor:threemode}).} On odd minimum-image tori we prove sharp cubical scattering limits for both $1/S_L$ and $1/S_L + \hat{K}_L$, determine the subleading spin tail $G(x) - \chi^2 K(x) \sim \chi^3\kappa^2 C_\alpha |x|^{-d-2\alpha}$ whose coefficient changes sign and vanishes at $\alpha = 1$, and prove that the corrected reciprocal susceptibility $\chi_L^{-1} - m_L$ approaches $\chi^{-1}$ from below with leading error $\frac{u_4}{2\chi} M_L$.
+\item \textbf{Three-dimensional Cauchy expansion, full spin cancellation, and nearest-neighbor tuning (Theorems~\ref{thm:cauchy12}--\ref{thm:cancel4}, Corollary~\ref{cor:nn}).} At $d = 3, \alpha = 1$ ($K(x) = \kappa |x|^{-4}$), we derive the directional expansion of $G(x)$ through $r^{-12}$, prove that a strictly positive finite core can drive all four spin corrections $W_2, W_4, W_6, W_8$ to any target in a neighborhood of zero (including vanishing identically through $r^{-12}$), and locate the unique nearest-neighbor cancellation $t_\kappa = -B_0 + \frac{\pi^4}{2}\kappa + O(\kappa^{4/3})$ with strictly positive axial $r^{-8}$ amplitude.
+\item \textbf{Three-propagator amputation, persistence of $r^{-14}$, and fifth-order vertex cusps (Theorems~\ref{thm:amputate}--\ref{thm:cusp5}, Corollary~\ref{cor:vmeas}).} We prove $D(x) = -\frac{1}{6}\sum_{|a|_*,|b|_*\le r/8} V(a)V(b)\prod_{i=1}^3 G(x+b_i-a_i) + O_s(r^{-3p-s})$, extend $D(x)$ and $G(x)$ through $r^{-16}$ at $\alpha = 1$, prove that all six spin corrections can be tuned to zero by a $251$-parameter positive core while the negative vertex second moment $M = -2\kappa^2\sum_y y y^T J(y)^2 + O(\kappa^3)$ forces a strictly positive $r^{-14}$ correction in $D(x)$, establish divergence of the fifth absolute vertex moment with a sharp $|k|^5$ cusp in $R_4(k)$, and identify the positive $L^{-3}$ finite-size bias of the four-spin moment estimator.
+\item \textbf{Exact $r^{-17}$ cancellation, borderline logarithms, sixth-cumulant recovery, and finite-spin tests (Theorems~\ref{thm:r17}--\ref{thm:u6rec}, Corollary~\ref{cor:ratio}, Propositions~\ref{prop:leeyang}--\ref{prop:fourspin}).} Matching two parallel-pair graphs against the divergent fifth moment eliminates $r^{-17}$ identically at $\alpha = 1$, determines the sign-switching finite part $C(\mu)$ on $(3,7)\setminus\{4,6\}$ and logarithmic terms at $\alpha = 1/2, 3/2$, yields a parameter-free cubical scattering ratio $\mathcal{A}_L \to 9.75655234$, recovers the sixth cumulant $u_6$ from spatially restricted four-spin tails in any dimension, establishes ferromagnetic Lee--Yang bounds $\chi u_6 \ge \frac{10}{3} u_4^2 + \frac{8}{3}\chi^2$, and provides exact finite-graph and programmable pMTJ measurement forecasts grounded in~\cite{DubovskiyEtAl24}.
+\end{itemize}
+
+\section{Uniform cumulant hierarchy and the cubic inverse tail}\label{sec:cubic}
+
+Consider the free-boundary infinite-volume limit on $\Z^d$ ($d \ge 1$) of ferromagnetic Ising Gibbs measures with Boltzmann weights $\exp(\sum_{\{i,j\}\subset\Lambda} K(j-i)\sigma_i\sigma_j)$ ($\sigma_i = \pm 1$), where each unordered pair appears once, $K$ is even, $K(0) = 0$, and
+\begin{equation}\label{eq:K_bound}
+0 \le K(x) \le B(1 + |x|)^{-p}, \qquad p = d + \alpha, \qquad \alpha > 0,
+\end{equation}
+with Euclidean distance $r = |x|$. Denote joint spin cumulants (allowing repeated sites) by $U_j$, write $G(x) = U_2(0, x)$, assume finite susceptibility $\chi = \sum_x G(x) < \infty$, set $S(k) = \sum_x G(x)e^{ik\cdot x}$ and $u_j = \sum_{x_2,\ldots,x_j} U_j(0, x_2, \ldots, x_j)$, and define the convolution inverse $Q$ of $G$ (symbol $1/S$) and residual $D = Q + K$. Whenever $\sum_x K(x) < 1$, writing $\exp(K_e\sigma_i\sigma_j) = \cosh K_e(1 + \sigma_i\sigma_j\tanh K_e)$ and summing simple paths bounds $\chi \le (1 - \sum K)^{-1} < \infty$, giving a nonempty example class; however, no smallness condition on the short-range core is imposed below.
+
+Auxiliary models have bonds bounded above by $K$ with free boundary. For a finite site set $A$ (taking odd multiplicities for lists), $Z_A$ sums $\prod_e K_e^{n_e}/n_e!$ over integer edge counts with odd-degree set $A$, giving $\langle\sigma_A\rangle = Z_A/Z_\emptyset$. Fixing total edge counts in $Z_A Z_B$ and toggling red/blue colorings along paired paths within each component yields Griffiths monotonicity $Z_A Z_B \le Z_{A\triangle B} Z_\emptyset$ (guaranteeing existence and translation invariance of free limits by exhaustion and truncation), the list covariance bound $0 \le \Cov(\sigma_A, \sigma_B) \le \sum_{i\in A, j\in B} G_\Lambda(i, j)$, and the four-spin switching inequality
+\begin{equation}\label{eq:U4_neg}
+0 \le \Cov(\sigma_a\sigma_b, \sigma_c\sigma_e) \le G_\Lambda(a, c) G_\Lambda(b, e) + G_\Lambda(a, e) G_\Lambda(b, c),
+\end{equation}
+which implies $U_4 \le 0$, $U_4(0,0,0,0) = -2$, $u_4 \le -2$, and Gaussian pairing upper bounds for all even moments.
+
+For any range-$R$ auxiliary model ($R \ge 1$), there exist $a, C > 0$ independent of $R, \Lambda$ such that
+\begin{equation}\label{eq:range_loc}
+\sup_i \sum_j e^{a|j-i|/R} G_\Lambda(i, j) \le C.
+\end{equation}
+Indeed, for $|j-i| > L$, applying the Simon--Lieb inequality (proved in Theorem~\ref{thm:torus}) on the ball $B_L(i)$ bounds $G_\Lambda(i, j)$ by $\sum_z H_i(z) G_\Lambda(z, j)$ where $H_i$ is supported within $L + R$ and has mass at most $\chi \sum_{|h|>L/2} K(h) + \|K\|_1 \sum_{|h|\ge L/2} G(h)$; fixing $L$ so this mass is $< 1/4$ and taking $e^{a(L+1)} \le 2$ bounds the weighted row sum by $2\chi + \frac{1}{2}$ times its supremum. Setting $M_n = \sup_{x_1} \sum_{x_2,\ldots,x_{2n}} |U_{2n}(x_1,\ldots,x_{2n})|$, grouping labels closer than $\diam/(2n)$ and telescoping cumulant block partitions yields the exponential diameter decay below, and summing the Gaussian pairing bound over tuples with $\diam \le C R\log R$ (bounding larger diameters by that exponential decay) gives the range-$R$ bootstrap bounds
+\begin{equation}\label{eq:crude_cum}
+|U_{2n}| \le C_n e^{-a_n \diam/R}, \qquad
+M_n \le C_{n,\varepsilon} R^{d(n-1)+\varepsilon} \qquad (\varepsilon > 0).
+\end{equation}
+
+\begin{lemma}[Uniform cumulant hierarchy]\label{lem:hierarchy}
+For each fixed $n \ge 1$, $M_n$ is bounded uniformly over all auxiliary models dominated by $K$. In the infinite-volume free limit, the range-$R$ truncated cumulants $U_{2n,R}$ converge to $U_{2n}$ in anchored $\ell^1$ norm with error $O_n(R^{-\alpha})$.
+\end{lemma}
+
+\begin{proof}
+Add bonds in dyadic shells $s < |x - y| \le 2s$ ($s = 1, 2, 4, \ldots$) starting from range $1$. Along one interpolated shell $tH$ ($t \in [0, 1]$), the site-field log partition function $W$ obeys $\partial_t W = \frac{1}{2}\sum_{u,v} H_{uv}(W_{uv} + W_u W_v)$. Differentiating $2n$ times at zero field leaves a single $(2n+2)$-cumulant and odd splits of the labels, bounding the anchored $\ell^1$ derivative by
+\begin{equation}\label{eq:shell_deriv}
+C_n \left( s^{-d-\alpha} M_{n+1} + s^{-\alpha} \sum_{\substack{i+j=n+1 \\ i, j \ge 1}} M_i M_j \right).
+\end{equation}
+Start from exponents $b_1 = 0$ ($\chi < \infty$) and $b_n = d(n-1) + \varepsilon$ ($n \ge 2$, $0 < \varepsilon < \alpha/4$) from~\eqref{eq:crude_cum}. Summing~\eqref{eq:shell_deriv} across dyadic shells up to range $R$ replaces each $b_n$ ($n \ge 2$) simultaneously by $\max\{0, b_{n+1} - d - \alpha/2, \max_{i+j=n+1}(b_i + b_j - \alpha/2)\}$, which after $k$ iterations is at most $\max(0, d(n-1) + \varepsilon - k(\alpha/2 - \varepsilon))$. Thus finitely many iterations (involving only finitely many initial orders) reduce $b_n$ to $0$ uniformly in volume and dominated interaction. Passing to the free limit on finite tuple sets and integrating~\eqref{eq:shell_deriv} over omitted shells above $R$ gives the $O_n(R^{-\alpha})$ convergence rate.
+\end{proof}
+
+\begin{theorem}[Cubic tail of the inverse susceptibility]\label{thm:cubic}
+Under~\eqref{eq:K_bound} and $\chi < \infty$, every cumulant sum $u_{2n}$ converges absolutely, $S(k)$ is bounded strictly away from zero, and $Q \in \ell^1$. As $r = |x| \to \infty$:
+\begin{enumerate}
+\item For every dominated interaction, $D(x) = Q(x) + K(x) = O(r^{-3p})$.
+\item If $K(x) = \kappa |x|^{-p}$ outside a fixed ball ($\kappa > 0$), or more generally has an even nonnegative homogeneous degree-$(-p)$ tail $C^2$ away from zero, then for every $0 < \eta < \min(\alpha, 2)$,
+\begin{equation}\label{eq:cubic_tail}
+Q(x) = -K(x) - \frac{u_4^2}{6\chi^2} K(x)^3 + O_\eta(r^{-3p-\eta}),
+\end{equation}
+uniformly in direction (with absolute error along any zero directions). Since $u_4 \le -2$, part~(1) is sharp.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1: Spectral positivity and weighted $\ell^1$ inversion.} The conditional residual $Y_i = \sigma_i - \tanh(\sum_j K_{ij}\sigma_j)$ is orthogonal to all functions omitting site $i$, so $\langle Y_i \sigma_j \rangle = \delta_{ij} v_i$ with $v_i \ge v = \sech^2\|K\|_1 > 0$. Erasing the $i$-term inside $\tanh$ off diagonal shows the Gram matrix of $Y$ has row $\ell^1$ norm $\le 1 + 2\|K\|_1$. By Cauchy--Schwarz, the covariance operator dominates $cI$ ($c = v^2/(1 + 2\|K\|_1)$), so $c \le S(k) \le \chi$ (likewise for range-$R$ truncations $G_R$). Setting $F = \delta_0 - G/\chi$ ($\|\hat{F}\|_\infty \le 1 - c/\chi$) and approximating $F$ by a finite-support polynomial $P$ with $\|F - P\|_1 < c/(4\chi)$ gives $\|P^{*j}\|_1 \le (2bj+1)^{d/2}\|\hat{P}\|_\infty^j$, hence geometric convergence of $Q = \chi^{-1}\sum_{j\ge 0} F^{*j} \in \ell^1$. Choosing a finite truncation $P'$ of $Q$ with $\|\delta_0 - P' * G\|_1 < 1/4$, using Lemma~\ref{lem:hierarchy} and~\eqref{eq:range_loc} with small $a' = \theta a$ makes the defect $\delta_0 - P' * G_R$ have weighted $\ell^1$ norm $< 3/4$, proving uniform exponential localization for $Q_R$:
+\begin{equation}\label{eq:QR_exp}
+\sum_x |Q_R(x)| e^{a'|x|/R} \le C, \qquad \|Q_R - Q\|_1 = O(R^{-\alpha}).
+\end{equation}
+
+\textbf{Step 2: Connected Taylor polynomial and bridgeless cancellation of the bare tail.} Put $T = K \one_{|x|>R}$ and $\tau = \|T\|_1 = O(R^{-\alpha})$. Expanding $G$ for $K_R + tT$ around $t = 0$ through fixed degree $m$ sums over connected partitions of $2l + 2$ labelled slots (two external at $0, x$ and $l$ ordered edges carrying $T$, normalized by $1/(2^l l!)$) into even-size vertices weighted by range-$R$ cumulants. Choosing a spanning tree rooted at one fixed slot bounds each order-$l$ anchored $\ell^1$ sum by $C_l \tau^l$ uniformly along the interpolation (via Lemma~\ref{lem:hierarchy} and $\|T\|_\infty \le \tau$), giving integral Taylor remainder $O_m(\tau^{m+1})$ that passes from finite boxes to the limit by~\eqref{eq:crude_cum}. Deleting all bridges (edges separating the two external slots by parity) decomposes each connected graph uniquely into a chain of bridgeless two-terminal components $B_l$ ($B_0 = G_R$, $B = \sum_{l=0}^m B_l$); combinatorial label counts and $2^b$ orientations cancel the factorial factors, so $G = \sum_{k\ge 0} B * (T * B)^{*k} + O_{\ell^1,m}(\tau^{m+1})$ with inverse $B^{-1} - T$. Expanding $B^{-1}$ about $G_R$ cancels the bare tail $T$ identically before any spatial estimate:
+\begin{equation}\label{eq:D_bridgeless}
+D = Q_R + K_R + \sum_{j=1}^m (-1)^j \sum_{\substack{l_i \ge 1 \\ \sum l_i \le m}} Q_R * B_{l_1} * Q_R * \cdots * B_{l_j} * Q_R + O_{\ell^1,m}(\tau^{m+1}).
+\end{equation}
+
+\textbf{Step 3: Three crossings and connected bipartition.} Set $R = r^\delta$ ($0 < \delta < 1$) and fix $m \ge 3$ with $(m+1)\delta\alpha > 3p + \eta$. By~\eqref{eq:QR_exp}, $Q_R + K_R$ is superpolynomially small at $x$, as are configurations having a cumulant diameter or $Q_R$ link exceeding $h = R(\log r)^2$ (by~\eqref{eq:crude_cum} and~\eqref{eq:QR_exp}). In any surviving term of~\eqref{eq:D_bridgeless}, some bridgeless block spans distance $\ge r/(2j)$, creating a radial gap $\ge c_m r$ straddled by no vertex. Contracting connected components on each side of the gap (using noncrossing edges only) yields a connected quotient whose edges all have length $\ge c_m r$; deleting one spanning-tree edge on the path between the two terminal components partitions the original graph into two internally connected anchored parts separated solely by long crossings. By parity and absence of bridges, at least three long crossings separate these parts. Paying $O(r^{-3p})$ in supremum for three selected crossings and summing the remaining two anchored components costs $O_m(r^{-3p}\tau^{l-3})$, proving part~(1) and leaving only $j = 1, l_1 = 3$ for the leading coefficient.
+
+At $j = 1, l_1 = 3$, both sides have no internal edges, leaving two fourth-cumulant vertices with $2^3$ end assignments and factor $-1/6$:
+\begin{equation}\label{eq:D_deg3}
+D(x) = -\frac{1}{6}\sum_{a, b \in (\Z^d)^3} F_R(a) F_R(b) \prod_{i=1}^3 T(x + b_i - a_i) + O_N(r^{-N}),
+\quad F_R(a) = \sum_z Q_R(z) U_{4,R}(z, a_1, a_2, a_3).
+\end{equation}
+Writing $|a|_* = \max_i |a_i|$ and telescoping dyadic range increments ($O(s^{-\alpha})$ in $\ell^1$ with exponential tail beyond $s\log^2(2s)$) proves $\sup_{R\;\text{large}} \sum_a (1 + |a|_*)^\gamma |F_R(a)| < \infty$ for every $0 < \gamma < \alpha$. Restricting $|a|_*, |b|_* \le 2h$, Taylor expanding $\prod_i K(x + b_i - a_i)$ about $x$ (reflection kills the linear term; the quadratic remainder is bounded by $C r^{-3p}((|a|_*+|b|_*)/r)^\gamma$ for $\eta < \gamma < \min(\alpha, 2)$), and replacing $\sum F_R = u_{4,R}/\chi_R$ by $u_4/\chi$ at cost $O(R^{-\alpha})$ (taking $\delta\alpha > \eta$) proves~\eqref{eq:cubic_tail}.
+\end{proof}
+
+\section{Minimum-image scattering, ordinary sign reversal, and missing-bond bias}\label{sec:torus}
+
+Take the isotropic tail $K(x) = \kappa |x|^{-p}$ outside a finite ball and put $A = u_4^2/(6\chi^2)$ and $\rho = 3p - d = 2d + 3\alpha$. On odd periodic cubes $C_L = \{-(L-1)/2,\ldots,(L-1)/2\}^d$ with minimum-image bonds $K_L$ (shortest periodic distance), write subscript $L$ for torus quantities and define the $m$-th order axial difference operator and continuum cube integral
+\begin{equation}\label{eq:PmL_def}
+\begin{gathered}
+\calP_{m,L} f = \sum_{j=-m}^{m} (-1)^j \binom{2m}{m+j} f(2\pi j e_1/L), \\
+w_m(y) = (2 - 2\cos(2\pi y_1))^m, \qquad
+I_{m,b} = \int_{[-1/2,1/2]^d} w_m(y)|y|^{-b}\,dy.
+\end{gathered}
+\end{equation}
+
+\begin{theorem}[Finite-size minimum-image torus scattering limits]\label{thm:torus}
+Under Theorem~\ref{thm:cubic} with isotropic tail $\kappa |x|^{-p}$, as odd $L \to \infty$,
+\begin{equation}\label{eq:torus_limits}
+L^\rho \calP_{m,L}(1/S_L + \hat{K}_L) \longrightarrow -A \kappa^3 I_{m,3p} \quad (2m > \rho), \qquad
+L^\alpha \calP_{m,L}(1/S_L) \longrightarrow -\kappa I_{m,p} \quad (2m > \alpha).
+\end{equation}
+For $d = 3$ and $0 < \alpha < 2$, the fixed-harmonic contrast ratio $[S_L(2\pi j e_1/L)^{-1} - S_L(0)^{-1}] / [\hat{K}_L(0) - \hat{K}_L(2\pi j e_1/L)]$ equals $1 + O_j(L^{\alpha-2})$ for every fixed nonzero integer $j$.
+\end{theorem}
+
+\begin{proof}
+On any finite graph and region $V$ containing $i$ and excluding $j$, random-current switching along the first exit $uv$ from $V$ of a path from $i$ to $j$ proves the Simon--Lieb inequality $G_{\mathrm{full}}(i, j) \le \sum_{u\in V, v\notin V} G_V(i, u) K_{uv} G_{\mathrm{full}}(v, j)$. Taking $V$ to be a large ball $B_b$ of radius $b$ ($L > 4b + 2$) makes the total exit weight $< 1/2$, proving uniform susceptibility $\chi_L \le 2|B_b|$ and uniform tightness of correlation rows across odd $L$; hence~\eqref{eq:range_loc}--\eqref{eq:crude_cum} and Lemma~\ref{lem:hierarchy} hold uniformly on the tori. Cutting the torus at a ball of radius $\lfloor L/5 \rfloor$ shows fixed-range local moments converge at rate $O(L^C e^{-cL/R})$, so $G_L$, $u_{4,L}$, and $\chi_L$ converge to their bulk limits. Periodizing the finite approximant $P'$ of Theorem~\ref{thm:cubic} gives~\eqref{eq:QR_exp} uniformly on tori, so~\eqref{eq:D_bridgeless}--\eqref{eq:D_deg3} yield $|D_L(x)| \le C(1+|x|)^{-3p}$ and $L^{3p} D_L(x) \to -A\kappa^3 |y|^{-3p}$ whenever $x/L \to y \neq 0$ (even across the minimum-image seam, since all shifts satisfy $h = o(|x|)$ and no derivative across the seam is used). Scaling the weighted sum $\sum_{x\in C_L} w_m(x/L) D_L(x)$ into a Riemann sum (with inner ball $|x| \le \varepsilon L$ bounded by $C\varepsilon^{2m-\rho}$) proves both limits in~\eqref{eq:torus_limits} and the $O_j(L^{\alpha-2})$ contrast ratio.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_scattering_and_twocube.pdf}
+\caption{Three-dimensional Cauchy scattering and exact $16$-spin cubic mechanism (Theorems~\ref{thm:cubic} and~\ref{thm:torus}). (a)~Independent $3\mathrm{D}$ Poisson-FK cluster Monte Carlo scaled reciprocal contrasts $L\Delta_L$ ($\kappa = 0.04$, $40$-block $95\%$ jackknife intervals) tracking finite bond sums $L V_L$ toward the exact cube limit $0.04 I_{1,4}/2 = 1.6282$. (b)~Exact $60$-digit ARB $2^{16}$-state two-cube Walsh precision-matrix residual $H_r/[A_c(0.35 r^{-4})^3] - 1$ ($r = 8, 16, 32, 64, 128$, matrix residual $< 10^{-50}$) matching the independently predicted second-moment law $(9 + 24 F_\pi/u_{4,c})/r^2 = 14.455/r^2$.}
+\label{fig:scat_twocube}
+\end{figure}
+
+\begin{theorem}[Subleading ordinary spin correlation and exact sign reversal at $\alpha = 1$]\label{thm:second}
+For the isotropic tail of Theorem~\ref{thm:cubic} in $d \ge 2$ and $0 < \alpha < 2$, define the positive finite constants
+\begin{equation}\label{eq:Calpha_def}
+c_\alpha = \int_{\R^d} \frac{1 - \cos y_1}{|y|^{d+\alpha}}\,dy, \qquad
+b_{2\alpha} = \int_{\R^d} \frac{(2 - 2\cos y_1)^2}{|y|^{d+2\alpha}}\,dy, \qquad
+C_\alpha = \frac{(2^{1+2\alpha} - 8) c_\alpha^2}{b_{2\alpha}}.
+\end{equation}
+Then uniformly in direction as $r = |x| \to \infty$,
+\begin{equation}\label{eq:G_second}
+G(x) = \chi^2 K(x) + \chi^3 \kappa^2 C_\alpha |x|^{-d-2\alpha} + o(|x|^{-d-2\alpha}).
+\end{equation}
+In particular, $C_\alpha < 0$ for $0 < \alpha < 1$, $C_1 = 0$, and $C_\alpha > 0$ for $1 < \alpha < 2$. In $d = 3$, Gamma reflection gives the pole-free formula $C_\alpha = -4\pi^2 \Gamma(2+2\alpha)\cot(\pi\alpha/2)/\Gamma(2+\alpha)^2$.
+\end{theorem}
+
+\begin{proof}
+Set $R = r^{3/4}$, $h = R(\log r)^2$, and expand $G$ directly in $T$ through degree $m$ with $(m+1)\frac{3}{4}\alpha > p + \alpha$. Every connected graph joining $0$ and $x$ has a long edge $\ge c_m r$ leaving anchored components, so orders $l \ge 3$ cost $O_m(r^{-p}\tau^{l-1}) = o(r^{-p-\alpha})$, order $0$ is exponentially small, order $1$ is the single bridge $G_R^{*2} * T$, and at order $2$ a bridgeless block cannot cross while a one-edge loop costs $O(r^{-p} R^{-p}) = o(r^{-p-\alpha})$ ($3p/4 > \alpha$), leaving $G(x) = (G_R^{*2} * T)(x) + (G_R^{*3} * T * T)(x) + o(r^{-p-\alpha})$ with $\chi^2 = \chi_R^2 + 2\chi_R^3\tau + o(r^{-\alpha})$. Using the uniform $\gamma$-moment of $G_R^{*2}$ ($0 < \gamma < \alpha$, chosen so $2 - \frac{3}{4}(2-\gamma) > \alpha$ since $\alpha < 2$) and reflection gives $(G_R^{*2}*T)(x) = \chi_R^2 K(x) + o(r^{-p-\alpha})$. Splitting $(T * T)(z) - 2\tau K(z)$ on $|z - x| \le 3h$ into $|y| \le \varepsilon r$, $|z - y| \le \varepsilon r$, and their complement bounds the two small-ball reflected remainders by $C'' r^{-p-\alpha}\varepsilon^{2-\alpha}$ and passes the complement to the rotation-invariant continuum limit $\int_{|v|,|e-v|>\varepsilon} |v|^{-p}|e-v|^{-p}\,dv - 2\int_{|v|>\varepsilon}|v|^{-p}\,dv$, establishing $G(x) - \chi^2 K(x) = (C\chi^3\kappa^2 + o(1)) r^{-p-\alpha}$ for a direction-independent scalar $C$.
+
+To identify $C$ without a Tauberian hypothesis, write $V(t) = \hat{K}(0) - \hat{K}(te_1) \sim \kappa c_\alpha |t|^\alpha$. Because $\rho > 4$, $1/S(te_1) = \chi^{-1} + V(t) + a t^2 + O(t^4)$, so $H = G - \chi^2 K$ obeys $\hat{H}(te_1) - \hat{H}(0) = -\chi^2 a t^2 + \chi^3\kappa^2 c_\alpha^2 |t|^{2\alpha} + o(|t|^{2\alpha})$. Applying $6\hat{H}(0) - 8\hat{H}(te_1) + 2\hat{H}(2te_1)$ annihilates $t^2$, yielding $(2^{1+2\alpha} - 8)\chi^3\kappa^2 c_\alpha^2 |t|^{2\alpha}$, while the real-space weight $(2 - 2\cos(tx_1))^2$ evaluates against $C\chi^3\kappa^2 r^{-p-\alpha}$ to $C\chi^3\kappa^2 b_{2\alpha} |t|^{2\alpha}$, giving $C = C_\alpha$. Integrating the transverse plane in $d = 3$ and applying Euler's reflection formula yields $-4\pi^2\Gamma(2+2\alpha)\cot(\pi\alpha/2)/\Gamma(2+\alpha)^2$.
+\end{proof}
+
+\begin{theorem}[Finite-size missing-bond bias of reciprocal scattering]\label{thm:missing}
+In the setting of Theorem~\ref{thm:torus} in any dimension $d \ge 1$, let $\Pi_L$ denote periodization by summing $L\Z^d$-translates, and set $m_L = \sum_{x\notin C_L} K(x)$, $M_L = \sum_{x\notin C_L} K(x)^2$, $F(x) = \sum_{u,v} U_4(0, x, u, v)$, and $\mu = d + 2\alpha$. For every $0 < \eta < \min(1, \alpha)$,
+\begin{equation}\label{eq:missing_bias}
+D_L - \Pi_L D = \frac{1}{2}\chi M_L\,\Pi_L(Q * F * Q) + O_{\ell^1,\eta}(L^{-\mu-\eta}), \qquad
+\chi_L^{-1} - m_L = \chi^{-1} + \frac{u_4}{2\chi} M_L + O_\eta(L^{-\mu-\eta}).
+\end{equation}
+In particular, because $u_4 \le -2$ and $L^\mu M_L \to \kappa^2 \int_{\R^d\setminus[-1/2,1/2]^d} |v|^{-2p}\,dv > 0$, the corrected reciprocal susceptibility $\chi_L^{-1} - m_L$ approaches $\chi^{-1}$ strictly from below for all large odd $L$.
+\end{theorem}
+
+\begin{proof}
+Set $R = L/\log^4 L$, $h = R\log^2 L$, and fix $m$ with $(m+1)\alpha > \mu + \eta$. By the ball-cut comparison of Theorem~\ref{thm:torus} and~\eqref{eq:crude_cum}, \eqref{eq:QR_exp}, range-$R$ torus cumulants and $Q_R$ match their periodized bulk counterparts in anchored $\ell^1$ norm to superpolynomial accuracy. Every positive-order bridgeless block in~\eqref{eq:D_bridgeless} contains a non-tree edge (or loop), so $\|B_l\|_1 \le C_l R^{-p}\tau^{l-1}$; thus degree $\ge 3$ and products of $\ge 2$ positive blocks cost $O_\eta(L^{-\mu-\eta})$. Degree $0$ and one- or two-loop blocks agree up to superpolynomial error by localization. Only the two-parallel-edge block on two vertices survives, contributing $\frac{1}{2}\sum_{u,v,w} U_{4,R}(0,x,u,v) G_R(w) C_R(u-v+w)$ with $C_R(s) = \sum_y T(y) T(y+s)$. On $|s| \le 3h$, the bulk minus torus difference of $C_R(s)$ equals $M_L + O(L^{-\mu}|s|/L)$ (combining sites outside $C_L$ with wrap-around sites near the boundary of $C_L$). Bounding $|s|/L \le (|s|/L)^\eta$, using uniform $\eta$-moments of $U_{4,R}$ and $G_R$, and replacing truncated factors by full ones at cost $O(M_L R^{-\alpha})$ yields~\eqref{eq:missing_bias}; evaluating at $k = 0$ gives the intercept law.
+\end{proof}
+
+\begin{corollary}[Three-mode curvature estimator at the Cauchy exponent]\label{cor:threemode}
+In the cubic-symmetric $d = 3, \alpha = 1$ setting of Theorem~\ref{thm:cauchy12} below, let $B_J$ be the scalar quadratic coefficient of $-\hat{K}(k) - \pi^2\kappa |k|$, set $q = 2\pi/L$, $E_j = S_L(jqe_1)^{-1} - S_L(0)^{-1} - \hat{K}_L(0) + \hat{K}_L(jqe_1)$, $B_L^{\mathrm{est}} = B_J + (16 E_1 - E_2)/(12 q^2)$, and $X_L = (S_L(0)^{-1} - m_L)^{-1}$. Then for $0 < \eta < 1$, $X_L = \chi + O(L^{-5})$, $B_L^{\mathrm{est}} = B_* + O_\eta(L^{-3-\eta})$, and $H_L = 12\kappa X_L^3(2 B_L^{\mathrm{est}} - X_L \pi^4\kappa^2)$ converges at rate $O_\eta(L^{-3-\eta})$ to the bulk $r^{-6}$ amplitude in~\eqref{eq:cauchy_r6}.
+\end{corollary}
+
+\begin{proof}
+Since $E_j$ are differences of $\hat{D}_L$, \eqref{eq:missing_bias} with $|e^{it} - 1| \le 2|t|^\eta$ gives finite-size error $O_\eta(L^{-5-\eta})$ per $E_j$. In the bulk, the even Taylor expansion of $\hat{D}$ through degree $4$ has $O(q^6)$ error by Theorem~\ref{thm:cubic}; $(16 E_1 - E_2)/(12q^2)$ annihilates $q^4$ and extracts the quadratic curvature, while~\eqref{eq:missing_bias} gives $X_L = \chi + O(L^{-5})$.
+\end{proof}
+
+\section{Three-dimensional Cauchy expansion and core cancellations}\label{sec:cauchy}
+
+Specialize now to the three-dimensional Cauchy exponent $d = 3$, $\alpha = 1$, where $K(x) = \kappa |x|^{-4}$ outside a finite ball and the ordinary $r^{-5}$ correction of Theorem~\ref{thm:second} vanishes identically.
+
+\begin{theorem}[Directional Cauchy expansion through $r^{-12}$]\label{thm:cauchy12}
+Let $d = 3$, $\alpha = 1$, $K(x) = \kappa |x|^{-4}$ outside a finite ball, with even ferromagnetic core and $\chi < \infty$. Set $a = \pi^2\kappa$, $c_9 = 10!/2$, $h_9 = A\kappa^3/c_9$, and $b(k) = S(k)^{-1} - \pi^2|k|(\kappa + h_9|k|^8)$ near zero. Then $b \in C^8$ with $b(0) = 1/\chi$; write its quadratic Taylor term as $b_2(k) = k^T B k$ and let $W_j$ be the degree-$j$ homogeneous Taylor component at zero of
+\begin{equation}\label{eq:W_def}
+W(k) = \frac{\kappa + h_9 |k|^8}{b(k)^2 - \pi^4 |k|^2 (\kappa + h_9 |k|^8)^2}.
+\end{equation}
+Then for every $0 < \eta < 1$, uniformly in direction ($n = x/r$),
+\begin{equation}\label{eq:cauchy12}
+G(x) = \sum_{j=0,2,4,6,8} W_j(-i\nabla) |x|^{-4} + O_\eta(r^{-12-\eta}).
+\end{equation}
+In particular,
+\begin{equation}\label{eq:cauchy_r6}
+G(x) = \chi^2 \kappa r^{-4} + \kappa \chi^3 r^{-6}\big[48 n^T B n - 8\Tr B - 12\chi a^2\big] + O(r^{-8}),
+\end{equation}
+reducing for cubic symmetry ($B = B_* I$) to $12\kappa\chi^3(2 B_* - \chi a^2) r^{-6}$. The $r^{-6}$ coefficient vanishes identically if and only if $B = \chi a^2 I / 2$.
+\end{theorem}
+
+\begin{proof}
+Let $\phi$ be a smooth radial cutoff supported in a small ball around $0$ inside $[-\pi, \pi]^3$ and equal to $1$ near $0$. Integrating over polar angle and integrating by parts three times proves that the Fourier coefficient of $-\pi^2 |k|\phi(k)$ is
+\begin{equation}\label{eq:cusp_fourier}
+-\frac{1}{2r}\int_0^\infty u^2\phi(u)\sin(ru)\,du = r^{-4} + O_N(r^{-N})
+\end{equation}
+together with all fixed derivatives; hence multiplying by an even polynomial $P(k)$ yields coefficient $P(-i\nabla) r^{-4} + O_N(r^{-N})$, and in particular $|k|^8$ gives $\Delta^4 r^{-4} = c_9 r^{-12}$.
+
+Let $X_s$ ($s > 3$) be the space of continuous periodic functions on $[-\pi,\pi]^3$ whose Fourier coefficients obey $|f(x)| \le C(1 + |x|)^{-s}$. Splitting convolutions at displacement $r/2$ shows $X_s$ is closed under products, and integration by parts puts $C^\infty \subset X_s$. If $f \in X_s$ is strictly positive, approximating $f^{-1} \in \ell^1$ by a trigonometric polynomial $P$ with $\|1 - Pf\|_1 = q < 1$ puts $f^{-1} = P\sum_{l\ge 0} (1 - Pf)^l \in X_s$ (in the $l$-fold convolution some shift is $\ge r/l$, paying $C l^s(1+r)^{-s} q^{l-1}$); blending with a positive constant gives localized inverses on positivity regions. Set $s = 12 + \eta$. By Theorem~\ref{thm:cubic} and~\eqref{eq:cusp_fourier}, $b_{\mathrm{ext}}(k) = S(k)^{-1} - \pi^2|k|(\kappa + h_9|k|^8)\phi(k) \in X_s$, so $b \in C^8$. Rationalizing $S = (b - \pi^2|k|(\kappa+h_9|k|^8))/(b^2 - \pi^4|k|^2(\kappa+h_9|k|^8)^2)$ on a small even cutoff $\psi$ (where $\phi = 1$ and the denominator is positive) and inverting $1/S$ on $1 - \psi$ yields $S = U + (-\pi^2|k|\phi) V$ with $V = \psi W$ and $U, V \in X_s$. Convolving the coefficients $v(y)$ of $V$ with~\eqref{eq:cusp_fourier}, splitting at $|y| = r/2$, and Taylor expanding $|x - y|^{-4}$ through degree $8$ (remainder $C r^{-13}\sum_{|y|\le r/2}|v(y)||y|^9 = O(r^{-13})$ since $s > 12$; tail extensions $O(r^{-s})$) gives~\eqref{eq:cauchy12}. Evaluating $W_2 = \kappa\chi^3(\chi a^2|k|^2 - 2k^T B k)$ and $\partial_i\partial_j r^{-4} = r^{-6}(24 n_i n_j - 4\delta_{ij})$ gives~\eqref{eq:cauchy_r6}. Moreover, no nonzero homogeneous even $P$ satisfies $P(-i\nabla)r^{-4} \equiv 0$, else $P(k)|k|\phi(k)$ would be smooth on a ray with $P(e) \neq 0$.
+\end{proof}
+
+\begin{theorem}[Complete cancellation of all four spin corrections by positive finite cores]\label{thm:cancel4}
+In Theorem~\ref{thm:cauchy12}, there exist a finite radius $L_0$, a neighborhood $\calO$ of $0$ in the space of tuples of real homogeneous polynomials $(P_2, P_4, P_6, P_8)$ in three variables, and $\kappa_0 > 0$ such that for every $0 < \kappa < \kappa_0$ and $P \in \calO$, there is a strictly positive even core on $0 < |x| \le L_0$ (keeping $K(x) = \kappa |x|^{-4}$ outside) with $\sum K < 1$ and $W_j = \kappa^2 P_j$ ($j = 2, 4, 6, 8$). Cubic-invariant targets admit cubic-invariant cores. In particular, all four corrections $r^{-6}, r^{-8}, r^{-10}, r^{-12}$ in $G(x)$ can vanish simultaneously even though $Q(x) + K(x)$ retains its strictly negative $-A\kappa^3 r^{-12}$ tail.
+\end{theorem}
+
+\begin{proof}
+Write $K = \kappa J$, $J^0(x) = |x|^{-4}$ ($x \neq 0$), and $[\cdot]$ for the $94$-component vector of even homogeneous Taylor coefficients of degrees $2, 4, 6, 8$. Set $H_J = [-\hat{J}(k) - \pi^2|k|]$. Perturbing $J(x) = J^0(x)(1 + \sum_{\mu\in\calI} t_\mu (x/L)^\mu)$ on $L/2 < |x| \le L$ shifts $H_J$ linearly with matrix entries $\frac{(-1)^{1+|\nu|/2}}{\nu!} L^{|\nu|-1} M_{\nu\mu}(L)$, where $M_{\nu\mu}(L) = L^{-3}\sum_{L/2<|x|\le L} |x/L|^{-4}(x/L)^{\nu+\mu}$ converges to the strictly positive-definite monomial Gram matrix on the annulus. Fixing $L = L_0$ large yields an affine strictly positive parametrization $J_z$ ($J^0/2 \le J_z \le 2J^0$, equivariant under signed coordinate permutations) with $H_{J_z} = z$ on a closed ball around $z = 0$.
+
+On a common weak envelope $K^* = c_* J^0$ ($\sum K^* < 1/5$), all dominated models share uniform constants in $|D(x)| \le C(1+r)^{-12}$ (Theorem~\ref{thm:cubic}, using $P' = \delta_0$). Along any nonnegative variation $H \le C J^0$, evaluating the $\ell^1$ Taylor polynomial of $D(K + tH)$ through degree $m = 24$ at nodes $0, h, \ldots, 24h$ ($h = h_0(1+r)^{-1/2}$) and inverting the Vandermonde matrix passes directional derivatives from finite boxes to the limit with $|d_H D(K)(x)| \le C(h^{-1}(1+r)^{-12} + h^{24}) \le C'(1+r)^{-23/2}$, summable against $(1+r)^8$. Since $d_H D(0) = 0$ and $d_H D(K)(x) \to 0$ pointwise as $\|K\|_1 \to 0$, integrating along rays $\kappa J_z$ and parameter segments proves $[\hat{D}] = o(\kappa)$ in both supremum and Lipschitz norm. Expanding $[W]/\kappa^2$ in the finite degree-$8$ Taylor algebra yields $[W]/\kappa^2 = -2z + E_\kappa(z)$ with $\|E_\kappa\|_\infty + \Lip(E_\kappa) \to 0$; Banach contraction of $z \mapsto (E_\kappa(z) - P)/2$ solves $W_j = \kappa^2 P_j$ uniquely for all small $\kappa$ and $P \in \calO$.
+\end{proof}
+
+\begin{corollary}[Explicit sign reversal and nearest-neighbor tuning]\label{cor:nn}
+Set $K = \kappa J_t$ with $J_t = J^0 + t \one_{|x|=1}$ in $d = 3$. Define $U_m = \sum_{z\in\Z^2} (m^2 + |z|^2)^{-2}$, $e_m = U_m - \pi/m^2$ ($m \ge 1$), $B_0 = -\pi/2 + \sum_{m\ge 1} m^2 e_m = -1.48560549\ldots$, and $C_0 = -\frac{1}{12}\sum_{m\ge 1} m^4 e_m = -0.00714996\ldots$. For all sufficiently small $\kappa > 0$, the $r^{-6}$ coefficient in~\eqref{eq:cauchy_r6} is strictly negative at $t = 0$, strictly positive at $t = 2$, and vanishes at a unique $t_\kappa \in [0, 2]$ obeying
+\begin{equation}\label{eq:tkappa}
+t_\kappa = -B_0 + \frac{\pi^4}{2}\kappa + O(\kappa^{4/3}),
+\end{equation}
+where the axial $r^{-8}$ coefficient divided by $\kappa^2$ tends to the strictly positive limit $26 - 3840 C_0 - 164 B_0 = 297.09514\ldots$.
+\end{corollary}
+
+\begin{proof}
+Using $s^{-2} = \int_0^\infty v e^{-sv}\,dv$ and $2\mathrm{D}$ Poisson summation for $\Theta(v) = \sum_{z\in\Z^2} e^{-v|z|^2}$, namely $\Theta(v) = \frac{\pi}{v}\sum_{l\in\Z^2} e^{-\pi^2|l|^2/v}$, yields
+\[
+0 < e_m = \pi\sum_{l\neq 0}\int_0^\infty e^{-m^2 v - \pi^2|l|^2/v}\,dv \le \frac{2\pi}{m^2}\sum_{s\ge 1} 8s e^{-\sqrt{2}\pi m s},
+\]
+implying $C_0 < 0$ and $\sum_{m\ge 1} m^2 e_m < \pi/2$, hence $B_0 \in (-\pi/2, 0)$. On an axis, $2\sum_{m\ge 1} U_m(1 - \cos mk) = \pi^2|k| - \frac{\pi}{2}k^2 + 2\sum_{m\ge 1} e_m(1 - \cos mk)$, so $H_{J_t}$ has quadratic part $(B_0 + t)|k|^2$ and quartic $(C_0 - t/12)\sum_i k_i^4 + D_0\sum_{i<j} k_i^2 k_j^2$ with $72 C_0 + 24 D_0 = 1$ (because $\Delta_k^2(-\hat{J}^0) = 1$ off zero and $\Delta_k^2 |k| = 0$). From $D = \delta_0(1 + \kappa^2\sum J_t^2) + O_{\ell^1}(\kappa^3)$ and splitting the second moment of $D$ at $r = \kappa^{-1/3}$ against $|D(x)| \le C r^{-12}$, we obtain $B_*/\kappa = B_0 + t + O(\kappa^{4/3})$ uniformly on $[0, 2]$; equating to $\chi a^2/(2\kappa) = \frac{\pi^4}{2}\kappa + O(\kappa^2)$ with Lipschitz control from Theorem~\ref{thm:cancel4} gives the unique zero~\eqref{eq:tkappa}. At $t = -B_0$, evaluating the operator $-2[(C_0 + B_0/12)\sum_i\partial_i^4 + D_0\sum_{i<j}\partial_i^2\partial_j^2]$ on $r^{-4}$ along the unit axis (using $\sum_i\partial_i^4 r^{-4} = 984$ and $\sum_{i<j}\partial_i^2\partial_j^2 r^{-4} = -312$) gives $26 - 3840 C_0 - 164 B_0 > 0$. \phantomsection\label{def:Zt}Numerically, the second-order axial convolution excess $Z_t(r) = (J_t * J_t)(r e_1) - 2(\sum_x J_t(x)) J_t(r e_1)$ ($r \ge 3$) confirms these $r^{-6}$ and axial $r^{-8}$ coefficients in Figure~\ref{fig:alpha_cauchy}(b).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_alpha_crossover_and_cauchy_tuning.pdf}
+\caption{Subleading ordinary spin tail sign reversal and $3\mathrm{D}$ Cauchy nearest-neighbor tuning (Theorem~\ref{thm:second}, Corollary~\ref{cor:nn}). (a)~Exact pole-free ARB coefficient $C_\alpha$ crossing zero at $\alpha = 1$, cross-checked against real-space cut-and-extrapolate quadrature (circles, error $< 10^{-4}$). (b)~Exact transverse-slice lattice sums $r^6 Z_t(r)$ for $t = 0$ (bare, negative), $t = -B_0$ (tuned, vanishing $r^{-6}$ term with $r^8 Z_{-B_0}(128) = 297.12$ vs.\ $297.10$), and $t = 2$ (positive).}
+\label{fig:alpha_cauchy}
+\end{figure}
+
+\section{Amputated four-point vertices, persistence of $r^{-14}$, and fifth-order cusps}\label{sec:vertex}
+
+Define the amputated four-point vertex $\calV(z_0, z_1, z_2, z_3) = \sum_{y_0,\ldots,y_3} U_4(y_0,\ldots,y_3)\prod_{i=0}^3 Q(z_i - y_i)$, its anchored array $V(a) = \calV(0, a_1, a_2, a_3)$ ($a \in (\Z^d)^3$), and total mass $v = \sum_a V(a) = u_4/\chi^4 < 0$ (converging in anchored $\ell^1$ norm by Lemma~\ref{lem:hierarchy} and Theorem~\ref{thm:cubic}). Write $D_R = Q_R + K_R$ and $V_R$ for the range-$R$ truncations.
+
+\begin{theorem}[Three full propagators between amputated four-point vertices]\label{thm:amputate}
+Under Theorem~\ref{thm:cubic} with pure radial tail $K(x) = \kappa |x|^{-p}$, $d \ge 2$, $0 < \alpha < 2$, and $\mu = d + 2\alpha$, for every $0 < s < \mu$,
+\begin{equation}\label{eq:V_decay}
+\|D - D_R\|_1 + \|V - V_R\|_1 = O_s(R^{-s}), \qquad
+\sum_a (1 + |a|_*)^s |V(a)| < \infty,
+\end{equation}
+and uniformly in direction as $r = |x| \to \infty$,
+\begin{equation}\label{eq:D_amputated}
+D(x) = -\frac{1}{6}\sum_{|a|_*, |b|_* \le r/8} V(a) V(b) \prod_{i=1}^3 G(x + b_i - a_i) + O_s(r^{-3p-s}).
+\end{equation}
+In particular, $D(x) = -A\kappa^3 r^{-3p}[1 + 3\chi\kappa C_\alpha r^{-\alpha} + o(r^{-\alpha})]$ (reversing relative sign at $\alpha = 1$) and $D(x)/G(x)^3 \to -v^2/6$.
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1: Vertex decay.} Along a dyadic shell interpolation $H$ on $(N, 2N]$, writing $C_j$ for the contraction of the last two slots of $U_{j+2}$ against $H/2$, the differentiated identities $\dot{G} = G*H*G + C_2$, $\dot{Q} = -H - Q*C_2*Q$, and $\dot{U}_4 = C_4 + \sum_{i=0}^3 (G*H)_i U_4$ cancel every $-H$ against $G*H$ in $\dot{D} = -Q*C_2*Q$ and $\dot{\calV}$. Because the two slots contracted in $C_j$ lie at distance $> N$, the uniform $\gamma$-diameter moment ($0 < \gamma < \alpha$) gives $\|C_2\|_1 + \|C_4\|_1 \le C_\gamma N^{-p-\gamma}$; summing shells yields~\eqref{eq:V_decay} (with the moment bound following by dyadic telescoping against the exponential tail of $V_R$).
+
+\textbf{Step 2: Classification of surviving bridgeless graphs.} Put $R = r/\log^4 r$, $h = R\log^2 r$, and fix $m$ with $(m+1)\alpha > 3p + \mu$. Products of $\ge 2$ positive blocks in~\eqref{eq:D_bridgeless} cost $O_s(r^{-3p-s})$ (one spanning block pays $O(r^{-3p})$, each additional block pays $O_s(R^{-s})$ by a non-tree edge or the one-loop $C_2$ diameter bound). For a single spanning block with $l$ edges and $n$ vertices, the connected bipartition has $\ge 3$ crossings and an internal two-root forest of $n - 2$ edges, so $l - n + 1 \ge 2$. If $l - n + 1 \ge 3$, an extra non-forest edge pays $O(R^{-p})$ (and at $l = 4$ the fourth edge is a loop gaining $O(R^{-\gamma})$). In the equality case $l - n + 1 = 2$, degree counting forces exactly two degree-$3$ terminal vertices and internal degree-$2$ vertices only, forming three disjoint paths between fourth cumulants. Summing all path lengths to $L_R = T + T*G_R*T + \cdots$ (at cost $O_m(\tau^{m+1})$), factoring out $F_R$ as $V_R$ convolved with three $G_R$ links gives path propagators $G_R * L_R * G_R = P_R - G_R$, where $P_R = (Q_R - T)^{-1} = (Q + D_R - D)^{-1}$. Restricting $|a|_*, |b|_* \le r/8$ discards superpolynomially small tails, removes $G_R$ by~\eqref{eq:range_loc}, and expanding $P_R = \sum_{j\ge 0} G * (-(D_R-D)*G)^{*j}$ replaces $P_R$ by $G$ at cost $O_s(r^{-p-s})$ per line (using $\|D_R - D\|_1 = O_{s'}(R^{-s'})$ and $\sup_{|y|\ge cr}|D_R - D| = O(r^{-3p})$). Finally replacing $V_R$ by $V$ on the same region via~\eqref{eq:V_decay} proves~\eqref{eq:D_amputated}, and inserting~\eqref{eq:G_second} yields the relative $r^{-\alpha}$ law.
+\end{proof}
+
+\begin{theorem}[Cauchy expansion through $r^{-16}$ and signed vertex second moment]\label{thm:cauchy16}
+In Theorem~\ref{thm:cauchy12}, set $g = \chi^2\kappa$, $f_j(y) = W_j(-i\nabla)|y|^{-4}$ ($j = 0, 2, 4$), $H(n) = f_2(n)$, and $M = v^{-1}\sum_a V(a) a_1 a_1^T$. Define $T_j(x) = \frac{1}{6}\sum_{a,b} V(a)V(b)\,[t^j]\prod_{i=1}^3 (\sum_{l=0,2,4} t^l f_l(x + t(b_i - a_i)))$ for $j = 0, 2, 4$. Then for $0 < \eta < 1$,
+\begin{equation}\label{eq:D16}
+D(x) = -T_0(x) - T_2(x) - T_4(x) + O_\eta(r^{-16-\eta}), \qquad
+\frac{r^2 T_2(x)}{T_0(x)} = \frac{3 H(n)}{g} + 120 n^T M n - 12\Tr M,
+\end{equation}
+with $T_0(x) = A\kappa^3 r^{-12}$ (and $84 m_*$ in the vertex term when $M = m_* I$). Moreover, $M$ is accessible from four-spin intensities via
+\begin{equation}\label{eq:R4_def}
+R_4(k) = \frac{\hat{F}(k)}{u_4}\left(\frac{\chi}{S(k)}\right)^2 = 1 - \frac{1}{2} k^T M k + O(|k|^4).
+\end{equation}
+There are unique homogeneous polynomials $P_j$ ($\deg P_j = j \in \{0, 2, 4\}$) satisfying $T_j = P_j(-i\nabla)|x|^{-12}$; setting $h(k) = \kappa + |k|^8(P_0 + P_2(k) + P_4(k))/c_9$, $b^+(k) = S(k)^{-1} - \pi^2|k|h(k)$, and $W^+(k) = h(k)/[b^+(k)^2 - \pi^4|k|^2 h(k)^2]$, both $b^+$ and $W^+$ are $C^{12}$ near zero and
+\begin{equation}\label{eq:G16}
+G(x) = \sum_{j=0,2,\ldots,12} W_j^+(-i\nabla)|x|^{-4} + O_\eta(r^{-16-\eta}).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Applying~\eqref{eq:D_amputated} with $s = 4 + \eta$, replacing $G$ by $f_0 + f_2 + f_4$ on $|a|_*, |b|_* \le r/8$ via~\eqref{eq:cauchy12}, expanding in $(b_i - a_i)/r$ to total degree $4$, and extending the moments to all shifts via~\eqref{eq:V_decay} proves the first part of~\eqref{eq:D16}. By permutation invariance of $\calV$, $a_i$ and $a_i - a_j$ ($i \neq j$) share second moment $M$, giving diagonal and mixed moments $2M$ and $M$ for $b_i - a_i$; contracting with $\nabla f_0/g = -4n$ and $\nabla^2 f_0/g = 24 n n^T - 4I$ gives $(72 + 48)n^T M n - 12\Tr M$ plus $3 H(n)/g$. Summing the two spectator slots of $V$ gives $\chi^{-2} Q * F * Q$, proving~\eqref{eq:R4_def}. Because $P \mapsto P(-i\nabla)|x|^{-12}$ maps homogeneous degree-$j$ polynomials injectively (by Theorem~\ref{thm:cauchy12}) into spherical restrictions of even degree $\le j$ of the same dimension, unique $P_j$ exist, putting $S(k)^{-1} - \pi^2|k|h(k)\phi(k) \in X_{16+\eta}$; rationalizing and expanding through degree $12$ proves~\eqref{eq:G16}.
+\end{proof}
+
+\begin{theorem}[Six-order spin cancellation and persistence of the positive $r^{-14}$ inverse correction]\label{thm:persist14}
+In $d = 3$ with the Cauchy tail, Theorem~\ref{thm:cancel4} extends to $W^+$ and all six degrees $2, 4, 6, 8, 10, 12$ ($251$ adjustable parameters), allowing all spin corrections in $G(x)$ to vanish through $r^{-16}$. Nevertheless, for every uniformly bounded positive profile $K = \kappa J$ constructed there (and along the branch of Corollary~\ref{cor:nn}),
+\begin{equation}\label{eq:M_weak}
+M = -2\kappa^2 \sum_y y y^T J(y)^2 + O(\kappa^3).
+\end{equation}
+Consequently, for cubic-symmetric cores with $H = 0$, the relative $r^{-2}$ term in~\eqref{eq:D16} is strictly negative and the additive $r^{-14}$ coefficient of $D(x)$ is strictly positive for all sufficiently small $\kappa > 0$.
+\end{theorem}
+
+\begin{proof}
+Using the annulus construction of Theorem~\ref{thm:cancel4} across degrees $2, 4, 6, 8, 10, 12$ ($6 + 15 + 28 + 45 + 66 + 91 = 251$ monomials) gives a strictly positive affine parametrization $J_z$ on a fixed envelope. Along scale and profile lines, repeated differentiation and Vandermonde interpolation on dyadic bands ($N \le |a|_* < 2N$, spacing $h = h_0 N^{-\varepsilon/j}$) give uniformly bounded derivatives of all fixed orders for $V$ moments through order $4$ and $D$ moments through order $8$. At independence ($\kappa = 0$), $\calV = -2$ on four coincident slots, $\dot{\calV} = 0$ (since $C_2 = C_4 = 0$), and in $\ddot{\calV}$ only the three-plus-three split of $U_6$ in $\dot{C}_4$ contributes off the full diagonal, yielding $\ddot{\calV}(0, y, 0, y) + \ddot{\calV}(0, y, y, 0) = 8 J(y)^2$ and hence second Taylor coefficient $4 J(y)^2$; dividing by $v = -2 + O(\kappa)$ and using the uniform third-derivative bound proves~\eqref{eq:M_weak}. Subtracting all three inverse tails puts $d_{\mathrm{reg}}(k) = \hat{D}(k) - \pi^2|k|(h(k) - \kappa)\phi(k)$ uniformly in $X_{16+\eta}$ with $O(\kappa^2)$ positive Taylor terms and $P_j = O(\kappa^3)$ in supremum and Lipschitz norms, closing the degree-$12$ Banach contraction for $[W^+]/\kappa^2 = -2z + O(\kappa)$. Since $M < 0$ is strictly negative definite while $-T_0(x) = -A\kappa^3 r^{-12} < 0$, the additive $r^{-14}$ term $-T_2(x) = -T_0(x)(84 m_*)/r^2$ is strictly positive whenever $H = 0$.
+\end{proof}
+
+\begin{theorem}[Sharp fifth-order vertex cusp and positive finite-size bias]\label{thm:cusp5}
+In the setting of Theorem~\ref{thm:cauchy12}, define $B(x) = v^{-1}\sum_{u,w} \calV(0, x, u, w)$ (transform $R_4$) and its odd-torus analogue $B_L(x)$. For every $0 < \eta < 1$, uniformly also on odd minimum-image tori as $r \to \infty$,
+\begin{equation}\label{eq:B_tail}
+B(x) = u_4 \kappa^2 r^{-8} + O_\eta(r^{-8-\eta}), \qquad
+B_L(x) = u_4 \kappa^2 r^{-8} + O_\eta(r^{-8-\eta}).
+\end{equation}
+Consequently the fifth absolute moment of $V$ diverges, and
+\begin{equation}\label{eq:R4_cusp}
+R_4(k) = 1 - \frac{1}{2} k^T M k + \frac{1}{24}\sum_x B(x)(k\cdot x)^4 - \frac{\pi^2 u_4\kappa^2}{360}|k|^5 + O_\eta(|k|^{5+\eta}).
+\end{equation}
+With $q = 2\pi/L$, $Y_j = 1 - R_{4,L}(jqe)$ for any fixed nonzero lattice vector $e$, $C = [-1/2, 1/2]^3$, and $w(t) = 16(1 - \cos t) - (1 - \cos 2t)$, the four-spin moment estimator obeys the sharper positive-bias law
+\begin{equation}\label{eq:M_bias}
+\frac{16 Y_1 - Y_2}{6 q^2} = e^T M e - u_4 \kappa^2 J_e L^{-3} + o(L^{-3}),
+\qquad J_e = \int_{\R^3} \frac{(e\cdot y)^2 - \one_C(y) w(2\pi e\cdot y)/(24\pi^2)}{|y|^8}\,dy > 0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Expanding $U_4$ in $T$ with $R = r/\log^4 r$ and $h = R\log^2 r$ (degree $m > 12$), every bridge separates one external label from three; directing tree edges toward the three-label side yields a unique four-slot bridgeless central component $C^{(4)}$ with two-terminal chains on all four arms. Amputating each arm by $Q$ leaves $(B^{(2)})^{-1} = Q + T + O_{\ell^1,m}(\tau^{m+1})$ on all four slots. Since $Q + T = D = O(r^{-12})$ beyond $r/8$, any long fixed link costs $O(r^{-12})$; otherwise the two fixed central slots lie at distance $\ge 3r/4$, and the connected bipartition forces at least two crossings ($O_m(r^{-8}\tau^{l-2})$). At order $2$, two fourth cumulants joined by two parallel edges each carry two external slots (two distributions of the free labels, each weighted $1/2$), yielding $\kappa^2 r^{-8} u_4^2 \chi^{-4}/v = u_4 \kappa^2 r^{-8}$ up to $O_\eta(r^{-8-\eta})$ on both lattice and torus, proving~\eqref{eq:B_tail}. Subtracting $-\pi^2 u_4\kappa^2 |k|^5\phi(k)/360$ (coefficients $u_4\kappa^2 r^{-8}$ since $\Delta^2 r^{-4} = 360 r^{-8}$) leaves a $(5+\eta)$ absolute moment, proving~\eqref{eq:R4_cusp}.
+
+For~\eqref{eq:M_bias}, put $w_L(x) = w(qe\cdot x)/(6q^2)$ ($\le C_e |x|^2$ on $C_L$). Splitting $C_L$ at $|x| = L^{9/10}$ replaces $B_L$ by $B$ at cost $o(L^{-3})$ (using $\|V_L - \Pi_L V\|_1 = O_s(L^{-s})$ for $s = 4.9$ inside and cancelling leading terms of~\eqref{eq:B_tail} outside). Subtracting $\sum_x (e\cdot x)^2 B(x) = e^T M e$, noting $|w_L(x) - (e\cdot x)^2| = O_e(L^{-4}|x|^6)$ on $C_L$, and scaling by $L^3$ yields $-u_4\kappa^2 J_e L^{-3} + o(L^{-3})$. Because $(6t^2 - w(t))'' = 8(1 - \cos t)^2 \ge 0$, the integrand of $J_e$ is nonnegative and strictly positive outside $C$, so $-u_4\kappa^2 J_e > 0$.
+\end{proof}
+
+\begin{corollary}[Minimum-image measurement of the signed vertex moment]\label{cor:vmeas}
+On odd minimum-image tori with $Z_k = \sum_x \sigma_x e^{ik\cdot x}$ and $N = L^3$, for $k \neq 0$ one has $\hat{F}_L(k) = N^{-1}(\E[|Z_k|^2 Z_0^2] - \E[|Z_k|^2]\E[Z_0^2])$, together with $u_{4,L} = N^{-1}(\E[Z_0^4] - 3\E[Z_0^2]^2)$ and $(16 Y_1 - Y_2)/(6q^2) = e^T M e + O_\eta(L^{-2-\eta})$; subtracting $-u_{4,L}\kappa^2 J_e L^{-3}$ removes the leading positive bias ($2 J_{e_1} = 41.018250\ldots$).
+\end{corollary}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_vertex_moment_and_bias.pdf}
+\caption{Exact finite-spin vertex second moments and positive finite-size bias (Theorems~\ref{thm:persist14} and~\ref{thm:cusp5}, Corollary~\ref{cor:vmeas}). (a)~Exact $2^3$ binary-cube ($8$-spin, agreeing with full tensor amputation to $<10^{-12}$) and $3^3$ periodic three-plane transfer-matrix ($27$-spin) signed vertex moments $M_{11}$ versus the weak law $-2t^2$. (b)~Odd-cube weak bias convergence $L^3 \Delta M_L/\kappa^2$ toward the exact continuum constant $2 J_{e_1} = 41.01825$.}
+\label{fig:vertex_bias}
+\end{figure}
+
+\section{Exact $r^{-17}$ cancellation, borderline logarithms, and sixth-cumulant recovery}\label{sec:cancel17}
+
+Although the fifth absolute moment of $V$ diverges by Theorem~\ref{thm:cusp5}, matching the two endpoint parallel-pair contributions against a single five-edge graph with three fourth cumulants yields exact cancellation of $r^{-17}$ at $\alpha = 1$ and explicit sign-switching or logarithmic remainders across $\alpha \in (0, 2)$.
+
+\begin{theorem}[Exact $r^{-17}$ cancellation, signed subleading remainder, and borderline logarithms]\label{thm:r17}
+Let $d = 3$, $p = 3 + \alpha$ ($0 < \alpha < 2$), $\mu = 2p - 3 = 3 + 2\alpha$, $b = 2p$, $g = \chi^2\kappa$, and $d_* = v^3 g^5 / 4 < 0$.
+\begin{enumerate}
+\item At the Cauchy exponent ($\alpha = 1, \mu = 5$), for every $0 < \eta < 1$, uniformly in direction,
+\begin{equation}\label{eq:r17_cancel}
+\begin{aligned}
+D(x) &= -T_0(x) - T_2(x) - T_4(x) + O_\eta(r^{-17-\eta}), \\
+G(x) &= \sum_{j=0,2,\ldots,12} W_j^+(-i\nabla)|x|^{-4} + O_\eta(r^{-17-\eta}).
+\end{aligned}
+\end{equation}
+\item For general $0 < \alpha < 2$, let $m$ be the largest even integer strictly below $\mu$, let $P$ be the smooth even spin proxy on $|x| > 1$ constructed below with $G(x) - P(x) = o(r^{-p-\mu})$ and $r^p P(rz) \to g|z|^{-p}$ in $C^{10}(\{\frac{1}{2} \le |z| \le 2\})$ at a power rate, and put $\calT(x) = \frac{1}{6}\sum_{a,b'} V(a)V(b')[\prod_{i=1}^3 P(x + b'_i - a_i)]_m$ (Taylor polynomial in $(a, b')$ of degree $m$). If $\mu \neq 4, 6$ ($\alpha \neq 1/2, 3/2$), then uniformly in $n = x/r$,
+\begin{equation}\label{eq:Cmu_law}
+r^{3p+\mu}\big(-D(x) - \calT(x)\big) \longrightarrow d_* C(\mu), \qquad
+C(\mu) = \pi^{3/2} \frac{\Gamma(-\mu/2)^2 \Gamma(3/2 + \mu)}{\Gamma((3+\mu)/2)^2 \Gamma(-\mu)},
+\end{equation}
+with $C(5) = 0$ and sign pattern $+, -, +, -$ on $(3,4), (4,5), (5,6), (6,7)$. At the borderline exponents $\mu = 4, 6$ ($\alpha = 1/2, 3/2$),
+\begin{equation}\label{eq:log_law}
+r^{3p+\mu}\big(-D(x) - \calT(x)\big) = 8\pi d_* \frac{(b-1)b\cdots(b+\mu-2)}{(\mu+1)!}\log r + O(1).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1: Smooth spin proxy.} With $L(k) = c_\alpha |k|^\alpha$ and $A_j(x) = \int \phi(k) L(k)^j e^{-ik\cdot x}\,dk/(2\pi)^3$, dyadic momentum integration by parts yields $|\partial^\nu A_j(x)| \le C_{j,\nu}(1 + |x|)^{-3-j\alpha-|\nu|}$ and $A_1(x) = -|x|^{-p} + O_N(r^{-N})$ with all derivatives. Setting $B = 1/S - \kappa\phi L \in X_{3p}$ and fixing $M$ with $M\alpha > 3p + 2$, the identity $S = \sum_{j=0}^{M-1} L^j (-\kappa)^j B^{M-1-j} / (B^M - (-\kappa L)^M)$ localized via $X_{3p}$ inversion yields multipliers $V_j \in X_{3p}$ ($1 \le j < M$), and expanding $\sum_y v_j(y) \sum_{l=0}^{\lfloor\mu\rfloor} \frac{(-y\cdot\nabla)^l}{l!} A_j(x)$ constructs $P$ with the stated accuracy and $C^{10}$ convergence.
+
+\textbf{Step 2: Large-shell vertex split and five-edge matching.} Put $R = r/\log^4 r$, $h = R\log^2 r$, $H = Q + T$, and $H_h = H\one_{|\cdot|\le h}$. Splitting the degree-$\le 2$ central four-point component $C^{(4)}$ into single-cumulant insertions $A_R$ and two-pair graphs $Y_R$ (three allocations of two $U_{4,R}$ vertices joined by two parallel edges, each factor $1/2$) gives $V = A' + Y' + O_{\ell^1}(r^{-\mu-\delta})$ with $\|Y'\|_1 = O(R^{-\mu})$, superpolynomial tail for $A'$ beyond $10h$, and the joint shell law $\sum_a Y'(a) F(a/r) = c \sum_{i=1}^3 \sum_{|y|>R} |y|^{-b} F(E_i y/r) + O(r^{-\mu-\delta})$ ($c = v^2 g^2/2$, $E_i y$ placing $0$ in slot $i$ and $y$ in the other two), using the sharp translation bound $\|T(\cdot + s) - T\|_1 \le C R^{-\alpha}\min(1, |s|/R)$.
+
+In~\eqref{eq:D_bridgeless}, classifying graphs through relative order $r^{-\mu}$ leaves only: (i)~the three-path family with exterior links $H_h$ and local insertions $A_R$ (factor $1/6$, where $H*G*H = H + T + T*G*T$ converts each path to $H_h * G * H_h$); and (ii)~the unique three-cycle, five-edge loopless graph with degrees $(3, 3, 4)$ consisting of one direct edge and two parallel pairs through a third $U_{4,R}$ vertex (factor $1/(2!2!) = 1/4$). Writing $F_r(u, w) = \theta(u)\theta(w)\prod_{i=1}^3 [r^p P(x + r(w_i - u_i))]$ ($\theta$ radial, $1$ on $|a| \le 1/16$, $0$ beyond $1/8$, $\lambda(y) = \theta(E_i y)$) and $\calJ_r(B, C) = \frac{1}{6}\sum_{a,b} B(a) C(b) F_r(a/r, b/r)$ yields
+\[
+-r^{3p} D(x) = \calJ_r(A', A') + d_* r^{2p} \sum_{|y|, |x-y|>R} |y|^{-b} |x-y|^{-b} + O(r^{-\mu-\delta'}).
+\]
+Replacing $A'$ by $V$ adds two cross terms with one $Y'$ and one $V$, each having coefficient $3c v g^3 / 6 = d_*$ and matching identically the $\lambda(y/r)$ and $\lambda((x-y)/r)$ endpoint portions of the five-edge sum; the remaining middle sum converges as a Riemann sum to $d_* r^{-\mu} I(n)$ with $I(n) = \int (1 - \lambda(z) - \lambda(n-z)) |z|^{-b} |n-z|^{-b}\,dz$.
+
+\textbf{Step 3: Taylor subtraction, borderline logarithms, and analytic continuation.} Subtracting the simultaneous even degree-$m$ Taylor polynomial of $\calJ_r(V, V)$ produces $r^{3p}\calT(x)$, leaving mixed double increments negligible ($O(r^{-\mu-\delta'})$ for $\mu \neq 4, 6$; $O(r^{-\mu})$ for $\mu = 4, 6$) and two identical axis remainders. Dyadic annular summation against the joint shell law yields $d_* r^{-\mu}(I(n) + 2J(n))$ for $\mu \neq 4, 6$ (with $J(n) = \int |z|^{-b}(\lambda(z)b_n(z) - [b_n]_m(z))\,dz$, $b_n(z) = \frac{1}{2}(|n-z|^{-b} + |n+z|^{-b})$), while at $\mu = 4, 6$ keeping the inner cutoff $|z| \ge c/r$ integrates the homogeneous degree-$\mu$ spherical average of $b_n(z)$ across $\int_{1/r}^{c_0} dt/t$ on both axes ($8\pi$ surface factor), proving~\eqref{eq:log_law}.
+
+For $3/2 < b < 3$, Schwinger Gaussian parameterization computes $\int_{\R^3} |z|^{-b}|n-z|^{-b}\,dz = C(b-3)$ directly. Subtracting and restoring even Taylor polynomials through degree $6$ on $|z| < a_0$ continues $I + 2J$ real-analytically across $3/2 < b < 11$ (away from even-$\mu$ poles), matching the analytic continuation of $C(\mu)$ via $\Gamma(t+1) = t\Gamma(t)$ and proving~\eqref{eq:Cmu_law}. At $\alpha = 1$ ($\mu = 5$), $C(5) = 0$ (independently confirmed by the lattice identity $\hat{b}^2 = 2 L(-\pi^2|k|^5\phi/360) + \text{smooth}$ for $b(y) = |y|^{-8}$), eliminating $r^{-17}$ in $D(x)$ and extending $G(x)$ via $X_{17+\eta}$ to~\eqref{eq:r17_cancel}.
+\end{proof}
+
+\begin{corollary}[Geometry-fixed cubical scattering ratio]\label{cor:ratio}
+In the setting of Theorem~\ref{thm:r17} on odd minimum-image tori, for any integer $j$ with $2j > \rho = 3p - 3$ and $\calP = \calP_{j,L}$,
+\begin{equation}\label{eq:ratio_cube}
+L^\mu \calP R_{4,L} \longrightarrow u_4 \kappa^2 I_{j, 2p}, \qquad
+\calA_L = 6 \chi_L^2 \frac{(\calP(1/S_L))(\calP(1/S_L + \hat{K}_L))}{(\calP R_{4,L})^2} \longrightarrow \frac{I_{j,p} I_{j,3p}}{I_{j,2p}^2} > 1.
+\end{equation}
+At $p = 4$ and $j = 5$, the parameter-free cubical limit equals $9.75655234\ldots$.
+\end{corollary}
+
+\begin{proof}
+Extending~\eqref{eq:B_tail} to $B_L(x) = u_4\kappa^2 |x|^{-2p} + O_\gamma(|x|^{-2p-\gamma})$ ($0 < \gamma < \min(1, \alpha)$) by the same two-crossing bipartition on tori and scaling the Riemann sum gives $L^\mu \calP R_{4,L} \to u_4\kappa^2 I_{j,2p} \neq 0$. Combining with~\eqref{eq:torus_limits}, $\chi_L \to \chi$, and $\rho + \alpha = 2\mu$ yields~\eqref{eq:ratio_cube}; strict inequality $> 1$ is Cauchy--Schwarz for $|y|^{-p/2}$ and $|y|^{-3p/2}$ in measure $w_j(y)\,dy$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_matching_cancellation_and_logs.pdf}
+\caption{Radial matching sign flips, exact $\mu = 5$ cancellation, and geometry-fixed scattering ratio (Theorem~\ref{thm:r17}, Corollary~\ref{cor:ratio}). (a)~Exact ARB $C(\mu)$ versus radial quadrature $I_a + 2J_a$ ($a = 0.3$, agreement $< 10^{-8}$; at $\mu = 5$, $I_a = +7402.17$ and $2J_a = -7402.17$ cancel to $< 2\times 10^{-12}$), displaying sign flips $+, -, +, -$ separated by the logarithmic poles $\mu = 4, 6$. (b)~Odd-cube weak scattering ratio $\calA_L$ ($j = 5, p = 4$) converging to the parameter-free cube integral $9.7566$.}
+\label{fig:match_ratio}
+\end{figure}
+
+We next show that the sixth cumulant $u_6$ is universally recoverable from spatially restricted four-spin correlations in any dimension, and establish ferromagnetic Lee--Yang strict sign inequalities and exact finite-graph tests.
+
+\begin{theorem}[Universal recovery of the sixth cumulant from four-spin data]\label{thm:u6rec}
+Take the isotropic tail of Theorem~\ref{thm:cubic} in any $d \ge 1$ and $\alpha > 0$. For $j \in \{4, 6\}$, sum the last $j - 3$ slots of $U_j$, convolve the first three slots with $Q$, and fix the first at $0$, denoting the resulting array by $M_j(a, b)$ (sum $u_j/\chi^3$). Fix $0 < \delta < 1$, put $W_x(a, b) = \one_{\max(|a|,|b|)\le \delta r} \calV(0, a, b, x)$ ($r = |x|$), and set $\calC(a, b) = \frac{\kappa^3 u_4}{6\chi} M_6(a, b) - \frac{\kappa^3 u_4^2}{6\chi^2} M_4(a, b)$. Then for every $0 < \eta < \min(1, \alpha)$, both in bulk and uniformly on odd minimum-image tori (with periodized $\calC$),
+\begin{equation}\label{eq:u6_rec}
+\|r^{3p} W_x - \calC\|_{\ell^1(a,b)} = O_\eta(r^{-\eta}), \qquad
+r^{3p}\sum_{a, b} W_x(a, b) = \frac{\kappa^3 u_4}{6\chi^5}(\chi u_6 - u_4^2) + O_\eta(r^{-\eta}).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Use the four-arm central decomposition of Theorem~\ref{thm:cusp5} with $R = r/\log^4 r$, $h = R\log^2 r$, and $(m+1)\alpha > 3p + \min(1, \alpha)$. In positive central orders, any link longer than $h$ on a fixed slot costs $O(h^{-3p}\tau)$, and a long link on a free slot costs $O(h^{d-3p} R^{-2p})$ (since $2p - d = d + 2\alpha > \eta$). In central order $0$, having two long links is negligible, while the restriction $\max(|a|, |b|) \le \delta r$ ($\delta < 1$) forces a single long link to be the one at $x$; freezing it at $-r^{-3p}\kappa^3 u_4^2/(6\chi^2)$ yields the $-\frac{\kappa^3 u_4^2}{6\chi^2} M_4(a, b)$ term. For positive central orders with all links short, $(1 - \delta)r > 3h$ isolates the vertex carrying $x$; parity rules out cycle count $1$, and the two-root forest bound $O(R^{-(b'+1)p}\tau^{s-2})$ leaves only $b' = 2, s = 2$, i.e., three edges joining the singleton vertex $U_{4,R}$ (mass $u_4/\chi$) to the six-slot vertex carrying the three nearby labels ($M_6$, multiplicity $1/6$). Freezing the three edges at $\kappa r^{-p}$ gives the $\frac{\kappa^3 u_4}{6\chi} M_6(a, b)$ term and proves~\eqref{eq:u6_rec}.
+\end{proof}
+
+\begin{proposition}[Ferromagnetic Lee--Yang strict sign bounds and two-block fifth-order identity]\label{prop:leeyang}
+\mbox{}
+\begin{enumerate}
+\item For every dominated interaction of Theorem~\ref{thm:cubic},
+\begin{equation}\label{eq:LY_bounds}
+-u_4 \ge 2\chi, \qquad \chi u_6 - \frac{10}{3} u_4^2 \ge \frac{4}{3}\chi(5|u_4| - 8\chi) \ge \frac{8}{3}\chi^2,
+\end{equation}
+which forces the restricted four-spin total mass in~\eqref{eq:u6_rec} to be strictly negative: $\sum_{a,b} \calC(a,b) < -\frac{7\kappa^3 |u_4|^3}{18\chi^5} < 0$.
+\item Let $X, Y$ be independent, symmetric, bounded random variables of unit variance with fourth and sixth cumulants $(A, B)$ and $(C, D')$. Tilting their joint law by $e^{h X Y}$, writing $c = \E_h[XY]$, $q = (\E_h[(X, Y)^T(X, Y)])^{-1}$, and $V_{ijkl}$ for the fourth cumulant of $q(X, Y)^T$,
+\begin{equation}\label{eq:twoblock}
+\begin{aligned}
+\calJ(h) &= \frac{-q_{12} - h - V_{1111} V_{2222} c^3 / 6}{h^5} = \frac{B D'}{120} - \frac{A^2 C^2}{12} + O(h^2), \\
+\calC(h) &= \frac{V_{1112}}{h^3} = \frac{C(B - A^2)}{6} + O(h^2).
+\end{aligned}
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)~Assigning variable $z_i$ to each negative spin, every ferromagnetic edge factor $1 + t(z + w) + zw$ ($t = e^{-2K_{ij}} \in [0, 1]$) is nonvanishing on $|z|, |w| < 1$. Successively contracting coincident vertex incidences $a + bz + cw + dzw \mapsto a + du$ preserves nonvanishing on the open polydisk (squaring and circle-averaging $|a + bz| \ge |c + dz|$ and $|a + cw| \ge |b + dw|$ gives $|a| \ge |d|$, a specialization of Borcea and Br\"and\'en~\cite[Thm.~8.4, Lem.~8.8]{BorceaBranden09}). By spin-reversal reciprocity and positivity, all $n$ roots $e^{i\theta}$ of the finite-torus partition polynomial lie on the unit circle away from $+1$. Setting $s_\theta = \sin^{-2}(\theta/2)$ and $S_j = (2n)^{-1}\sum_\theta s_\theta^j$, expanding the per-site log moment generating function $(2n)^{-1}\sum_\theta \log(1 + s_\theta\sinh^2 h)$ through $h^6$ gives per-site cumulants $X = 2 S_1$, $Y = 8 S_1 - 12 S_2$, and $Z = 32 S_1 - 240 S_2 + 240 S_3$. Because $S_2 \ge S_1$ and $S_1 S_3 \ge S_2^2$ by Cauchy--Schwarz, $-Y \ge 2X$ and $XZ - \frac{10}{3}Y^2 = 480(S_1 S_3 - S_2^2) + \frac{4}{3}X(5|Y| - 8X) \ge \frac{8}{3}X^2$. Passing odd tori to the bulk limit via Lemma~\ref{lem:hierarchy} proves~\eqref{eq:LY_bounds}, and substituting $\chi u_6 > \frac{10}{3} u_4^2$ into~\eqref{eq:u6_rec} gives the strict negative upper bound.
+
+(2)~Setting $m_4 = A + 3$, $m_6 = B + 15A + 15$ (and $n_4, n_6$ for $Y$), expanding $Z = 1 + h^2/2 + m_4 n_4 h^4/24 + O(h^6)$ and the even moments $F_{ij} = \sum_{l=0}^5 \frac{h^l}{l!} m_{i+l} n_{j+l}$ gives $-q_{12} = c/(ab-c^2) = h + \frac{AC}{6} h^3 + [\frac{BD'}{120} - \frac{A^2 C^2}{12} + \frac{1}{6}(3 c_3 AC + C(B/2 - 2A^2) + A(D'/2 - 2C^2))] h^5 + O(h^7)$ with $c_3 = m_4 n_4/6 - 1/2$. Expanding the quartic cumulants of $P = (bX - cY)/d$ and $U = (aY - cX)/d$ yields $V_{1111} = A + (B/2 - 2A^2)h^2 + O(h^4)$ (plus $d$-denominator shifts cancelling in $V_{1111}V_{2222} c^3/6$) and $V_{1112} = \frac{C(B-A^2)}{6} h^3 + O(h^5)$, proving~\eqref{eq:twoblock}.
+\end{proof}
+
+\begin{proposition}[Exact four-spin inverse-response graph identity]\label{prop:fourspin}
+Couple terminal spins $A, B \in \{-1, +1\}$ to one or two middle spins (total $M$, internal coupling $t$ when two) via exponent $a AB + h(A + B) M$, let $Q$ be the inverse spin covariance, and write $m_j$ for the isolated middle moments. Then $W(h) = \partial_a(Q_{AB} + a)|_{a=0}$ obeys
+\begin{equation}\label{eq:fourspin_W}
+W(h) = -\frac{\Var_h(\sech^2(hM))}{(\E_h[\sech^2(hM)])^2} = (m_2^2 - m_4) h^4 + O(h^6).
+\end{equation}
+For one middle spin, $W(h) \equiv 0$ identically for all $h$; for two middle spins, $m_2^2 - m_4 = -4\sech^2 t < 0$, directly isolating the competing two-subdivided-path ($-2 m_2^2$) and four-point-vertex ($-(m_4 - 3 m_2^2)$) terms of Theorem~\ref{thm:r17}.
+\end{proposition}
+
+\begin{proof}
+At $a = 0$, conditioning on the middle spins makes $A, B$ independent with mean $\tanh(hM)$ (linear in $M$ for one or two middle spins) and variance $\sech^2(hM)$. Their centered conditional residuals $A - \tanh(hM)$ and $B - \tanh(hM)$ are orthogonal to all middle spins and to each other; dividing by $\E_h[\sech^2(hM)]$ therefore gives the $A$ and $B$ rows of $Q$ applied to the spin vector. Differentiating $QG = I$ yields $W(h) = 1 - (Q \Cov(\sigma\sigma^T, AB) Q)_{AB}$; conditioning inside the product of the two normalized residuals times $AB$ evaluates to $1 - \E_h[\sech^4(hM)]/(\E_h[\sech^2(hM)])^2$, proving~\eqref{eq:fourspin_W}. Expanding $\sech^2(hM) = 1 - h^2 M^2 + O(h^4)$ gives $(m_2^2 - m_4) h^4$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_fourspin_and_leeyang.pdf}
+\caption{Exact four-spin inverse response and ferromagnetic Lee--Yang cumulant bounds (Propositions~\ref{prop:leeyang} and~\ref{prop:fourspin}). (a)~Exact $16$-state inverse response $W(h)/h^4$ ($t = 0.27$, matching~\eqref{eq:fourspin_W} to $<10^{-13}$) approaching $-4\sech^2(0.27) = -3.722$, versus exact $0$ in the $1$-middle-spin control. (b)~Exact odd-ring Lee--Yang partition-polynomial cumulant ratio $\chi u_6/u_4^2$ ($K = 0.27\,d_{\mathrm{per}}^{-4}$, all roots on $|z| = 1$ to $<10^{-11}$) staying strictly above the $10/3$ Lee--Yang floor.}
+\label{fig:fourspin_ly}
+\end{figure}
+
+\section{Numerical verification and programmable pMTJ protocol}\label{sec:numerics}
+
+All theoretical predictions are mathematical and numerical forecasts for ideal ferromagnetic Ising models; no laboratory measurements are reported here. Every constant, lattice sum, exact state-sum inversion, transfer-matrix histogram, Lee--Yang root count, Markov protocol forecast, and $3\mathrm{D}$ cluster Monte Carlo sweep is implemented in \texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py} (full outputs in \texttt{data/\allowbreak verification\_\allowbreak summary.json}, summarized in Table~\ref{tab:l09_checks}).
+
+\phantomsection\label{def:pmtj_proto}To test the three-bond cubic mechanism of Theorem~\ref{thm:cubic} cleanly without the $L^{-9}$ bulk precision barrier of~\eqref{eq:torus_limits}, we propose a digitally programmed two-cube emulation sized to the hardware rates reported for the FPGA-actuated stochastic perpendicular magnetic tunnel junction (SMART-pMTJ) platform of Dubovskiy et al.~\cite{DubovskiyEtAl24}. Dubovskiy et al.~\cite[Sec.~I--II, Fig.~1]{DubovskiyEtAl24} demonstrate stable perpendicularly magnetized nanopillar junctions ($E_b \approx 39 k_B T$) driven by an FPGA-controlled reset--verify--write--measure (R--V--W--M) pulse sequence at rates exceeding $10\;\mathrm{Mb/s}$ (generating over $10^{12}$ bits passing the NIST statistical test suite after a single XOR operation, leaving a conservative $5\;\mathrm{Mbit/s}$ budget after pairing).
+
+Couple two $2^3$ cubes (internal nearest-neighbor bond $0.27$, exact $\chi_c = 2.5352541$, $u_{4,c} = -49.4722981$, $A_c = u_{4,c}^2/(6\chi_c^2) = 63.4643621$) by uniform cross bonds $t$ across all $64$ inter-cube pairs. By cube symmetry, the collective modes $S_\pm = \E[(M_A \pm M_B)^2]/16$ isolate the exact inverse residual $H(t) = (S_-^{-1} - S_+^{-1})/16 - t = A_c t^3 + O(t^5)$ with zero geometric fit. Tabulating the $9$ isolated cube magnetization weights $w(m)$ and running alternating conditional half-sweeps ($M_A \mid M_B$ and $M_B \mid M_A$) via $32$-bit cumulative thresholds yields an $81$-state Markov transition matrix $P$ ($\|\pi P - \pi\|_\infty < 10^{-14}$). Scanning $t = 0.002, 0.004, \ldots, 0.024$ with $10^7$ sweeps per setting ($\approx 26\;\mathrm{min}$ total entropy at $5\;\mathrm{Mbit/s}$) predicts $H(0.016) = (2.688 \pm 0.344)\times 10^{-4}$ (vs.\ cubic $2.600\times 10^{-4}$) and $H(0.024) = (9.442 \pm 0.393)\times 10^{-4}$ (vs.\ cubic $8.773\times 10^{-4}$, resolving fifth-order corrections; Figure~\ref{fig:pmtj_curv}(a)). Running the same hardware bit source in the $3\mathrm{D}$ Poisson-FK cluster sampler at $\kappa = 0.04$ directly measures the three-mode curvature estimator $H_L$ of Corollary~\ref{cor:threemode} across odd cubes $L = 7, 13, 25$ (Figure~\ref{fig:pmtj_curv}(b)).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_pmtj_protocol_and_curvature.pdf}
+\caption{Programmable pMTJ two-cube measurement forecast and $3\mathrm{D}$ three-mode curvature estimator (Section~\ref{sec:numerics}, Corollary~\ref{cor:threemode}). (a)~Exact $81$-state Markov forecast for $10^4 H(t)$ ($10^7$ sweeps per setting, $95\%$ CIs) versus the parameter-free cubic prediction $A_c t^3$ ($A_c = 63.464$). (b)~Independent $3\mathrm{D}$ Poisson-FK cluster Monte Carlo three-mode curvature estimates $H_L$ across odd cubes $L = 7, 13, 25$ ($\kappa = 0.04$, $40$-block $95\%$ jackknife intervals).}
+\label{fig:pmtj_curv}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Summary of $60$-digit ARB certificates, exact state-sum and lattice-sum checks, and $3\mathrm{D}$ cluster Monte Carlo estimates (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}).}
+\label{tab:l09_checks}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.43\textwidth}>{\raggedright\arraybackslash}p{0.51\textwidth}@{}}
+\toprule
+Verification target & Outcome \\
+\midrule
+$60$-digit ARB Cauchy constants \& cubical integrals (Thms.~\ref{thm:torus}--\ref{thm:cusp5}, Cors.~\ref{cor:nn}, \ref{cor:ratio}) & $\sum J^0 = 16.532316$, $B_0 = -1.485605$, $C_0 = -0.007150$, axial $r^{-8}$ limit $297.0951$; $0.04 I_{1,4}/2 = 1.62818$, $2 J_{e_1} = 41.01825$, $\calA_\infty = 9.756552$ \\
+Subleading $C_\alpha$, matching $C(\mu)$, \& log slopes (Thms.~\ref{thm:second}, \ref{thm:r17}) & $C_\alpha$ vs.\ real-space ext.\ err $< 10^{-4}$ ($C_1 = 0$); $I_a + 2J_a$ vs.\ $C(\mu)$ err $< 10^{-8}$ ($13$ exponents, $\mu=5$ cancel $< 2\times 10^{-12}$); log slopes $633.56$ vs.\ $633.35$ ($\mu=4$) and $6163.4$ vs.\ $6161.1$ ($\mu=6$) \\
+$60$-digit ARB $2^{16}$-state two-cube Walsh inversion (Thm.~\ref{thm:cubic}) & Matrix inverse res.\ $< 10^{-50}$; $H_r/[A_c(0.35r^{-4})^3] = 1.2454, 1.0142, 1.00088$ ($r = 8, 32, 128$); $r^2$-excess $14.460$ vs.\ $14.455$ \\
+Exact $3\mathrm{D}$ Cauchy $Z_t(r)$ lattice sum through $r = 128$ (Cor.~\ref{cor:nn}) & $r^6 Z_t(128) = -35.651$ ($t=0$), $+0.018$ ($t=-B_0$), $+12.369$ ($t=2$); tuned $r^8 Z_{-B_0}(128) = 297.12$ vs.\ $297.10$ \\
+Exact $8$- \& $27$-spin vertex moments, $3$-site subdivision, $4$-spin $W(h)$, two-block \& Lee--Yang (Thm.~\ref{thm:persist14}, Props.~\ref{prop:leeyang}--\ref{prop:fourspin}) & $2^3$ mode vs.\ tensor err $< 10^{-12}$ ($M_{11} = -0.19676$); $3^3$ transfer ($\kappa = 0.04$) $R_{4,3} = 1.02382$, $M_{11} = -0.01588$; triangle $h^4$ err $< 10^{-14}$; $W(h)$ err $< 10^{-13}$ (ctrl $< 10^{-14}$); two-block rel.\ err $< 10^{-8}$; Lee--Yang roots $|z|-1 < 10^{-11}$, $\chi u_6/u_4^2 \in [4.00, 5.06]$ \\
+$81$-state pMTJ Markov forecast \& $3\mathrm{D}$ FK cluster MC (Sec.~\ref{sec:numerics}, Cor.~\ref{cor:threemode}) & $\|\pi P - \pi\|_\infty < 10^{-14}$, $H(0.016) = (2.688\pm 0.344)\times 10^{-4}$; cluster MC $L = 7, 13, 25$ matches $L V_L$ and gives $X_L \approx 2.84$, $H_L \in [-6.17, -6.08]$ (about $-6.1$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Open problems}\label{sec:open}
+
+Three directions remain open beyond the fixed-susceptibility laws established here: (i)~obtaining quantitative uniformity of the onset distance and amplitude bounds as $\chi \to \infty$ approaching criticality (connecting with the critical random-walk estimates of~\cite{LiuY25,DuminilCopinEtAl26}); (ii)~determining whether the signed vertex second moment $M$ remains strictly negative definite at arbitrary strong subcritical coupling $\kappa$ beyond the weak-coupling regime of Theorem~\ref{thm:persist14}; and (iii)~extending the cubic inverse-susceptibility tail~\eqref{eq:cubic_tail} and the borderline logarithmic laws~\eqref{eq:log_law} at $\alpha = 1/2, 3/2$ to multicomponent $\mathrm{O}(N)$ long-range ferromagnets.
+
+\clearpage
+\section*{Code and data availability}
+All live-verified citation metadata (\texttt{data/\allowbreak verified\_\allowbreak refs.json}), the self-contained \texttt{python-flint} ARB, exact state-sum, lattice-sum, and $3\mathrm{D}$ cluster Monte Carlo verification and six-figure script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}), and machine-readable verification outputs (\texttt{data/\allowbreak verification\_\allowbreak summary.json}) are posted at \url{https://github.com/yspennstate/long-range-ising-inverse-susceptibility}. A description of the Math Brain method is at \url{https://github.com/yspennstate/math-brain-public}.
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a multi-agent research environment built and run with Claude, Codex, and Gemini agents, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}).
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+A Codex agent (OpenAI, \texttt{gpt-6.3-astra}, high reasoning effort, 24 December 2026, run on a remote research host) drafted the initial mathematical proofs and preliminary exploratory calculations. A Gemini agent (Google, Antigravity, \texttt{gemini-4-\allowbreak neon-\allowbreak xhigh}, 26 December 2026) re-verified all $16$ arXiv records via live API queries, checked the primary pMTJ hardware rates of Dubovskiy and collaborators~\cite{DubovskiyEtAl24}, implemented the self-contained \texttt{python-flint} ARB, exact state-sum, lattice-sum, and $3\mathrm{D}$ cluster Monte Carlo script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}), and prepared the LaTeX manuscript and linked notation table. Two independent Claude agents (Anthropic, \texttt{claude-\allowbreak sonnet-5-6}, 26 December 2026) made blind mathematical reads of the draft, re-deriving key proofs and recomputing benchmark constants, and checked the corrected passages; one of them also checked the final layout. No interactive theorem prover was used. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+
+\clearpage
+
+\begin{thebibliography}{99}
+
+\bibitem{AffonsoEtAl25}
+L.~Affonso, R.~Bissacot, J.~Maia, J.~F.~Rodrigues, and K.~Welsch,
+\emph{Cluster Expansion and Decay of Correlations for Multidimensional Long-Range Ising Models},
+preprint (2025), \texttt{arXiv:2508.15666}.
+
+\bibitem{Aoun21}
+Y.~Aoun,
+\emph{Sharp asymptotics of correlation functions in the subcritical long-range random-cluster and Potts models},
+Electron.\ Commun.\ Probab.\ \textbf{26} (2021), paper no.~22, doi:10.1214/21-ECP390, \texttt{arXiv:2007.00116}.
+
+\bibitem{BorceaBranden09}
+J.~Borcea and P.~Br\"and\'en,
+\emph{The Lee--Yang and P\'olya--Schur Programs. II. Theory of Stable Polynomials and Applications},
+Comm.\ Pure Appl.\ Math.\ \textbf{62} (2009), 1595--1631, doi:10.1002/cpa.20295, \texttt{arXiv:0809.3087}.
+
+\bibitem{BuchheitBusse26}
+A.~A.~Buchheit and J.~K.~Busse,
+\emph{Computation of anisotropic singular sums from high-order derivatives of Epstein zeta functions},
+preprint (2026), \texttt{arXiv:2609.28282}.
+
+\bibitem{BuchheitBusseGutendorf24}
+A.~A.~Buchheit, J.~Busse, and R.~Gutendorf,
+\emph{Computation and properties of the Epstein zeta function with applications to quantum systems},
+preprint (2024), \texttt{arXiv:2412.16317}.
+
+\bibitem{BuchheitKessler21}
+A.~A.~Buchheit and T.~Ke{\ss}ler,
+\emph{Singular Euler--Maclaurin expansion on multidimensional lattices},
+Nonlinearity \textbf{35} (2022), doi:10.1088/1361-6544/ac73d0, \texttt{arXiv:2102.10941}.
+
+\bibitem{DarioHarelPeled24}
+P.~Dario, M.~Harel, and R.~Peled,
+\emph{Quantitative disorder effects in low-dimensional spin systems},
+Comm.\ Math.\ Phys.\ \textbf{405} (2024), doi:10.1007/s00220-024-05081-9, \texttt{arXiv:2101.01711}.
+
+\bibitem{DubovskiyEtAl24}
+A.~Dubovskiy, T.~Criss, A.~Sidi~El~Valli, L.~Rehm, A.~D.~Kent, and A.~Haas,
+\emph{One Trillion True Random Bits Generated with a Field Programmable Gate Array Actuated Magnetic Tunnel Junction},
+IEEE Magn.\ Lett.\ (2024), doi:10.1109/LMAG.2024.3416091, \texttt{arXiv:2404.14307}.
+
+\bibitem{DuminilCopinEtAl26}
+H.~Duminil-Copin, A.~Markar, R.~Panis, and G.~Slade,
+\emph{A random walk approach to high-dimensional critical phenomena},
+preprint (2026), \texttt{arXiv:2605.21438}.
+
+\bibitem{GunaratnamPanis23}
+T.~S.~Gunaratnam and R.~Panis,
+\emph{Emergence of fractional Gaussian free field correlations in subcritical long-range Ising models},
+preprint (2023), \texttt{arXiv:2306.11887}.
+
+\bibitem{LiuPanisSlade25}
+Y.~Liu, R.~Panis, and G.~Slade,
+\emph{The torus plateau for the high-dimensional Ising model},
+Comm.\ Math.\ Phys.\ \textbf{406} (2025), 159, doi:10.1007/s00220-025-05321-6, \texttt{arXiv:2405.17353}.
+
+\bibitem{LiuShaoXieXu26}
+S.-H.~Liu, Q.-M.~Shao, Y.~Xie, and J.-Y.~Xu,
+\emph{Normal approximation for total magnetization in subcritical long-range Ising models},
+preprint (2026), \texttt{arXiv:2610.22835}.
+
+\bibitem{LiuY25}
+Y.~Liu,
+\emph{High-dimensional long-range statistical mechanical models have random walk correlation functions},
+Electron.\ J.\ Probab.\ \textbf{30} (2025), paper no.~192, doi:10.1214/25-EJP1458, \texttt{arXiv:2502.12104}.
+
+\bibitem{LiuSlade26}
+Y.~Liu and G.~Slade,
+\emph{Crossover from subcritical to critical decay: random walk, self-avoiding walk, percolation},
+preprint (2026), \texttt{arXiv:2605.15545}.
+
+\bibitem{PanEtAl13}
+X.~Pan, L.~Chen, X.~S.~Chen, and Y.~Wu,
+\emph{Cumulants in the $3$-dimensional Ising, $O(2)$ and $O(4)$ spin models},
+Chin.\ Phys.\ C \textbf{37} (2013), 124103, doi:10.1088/1674-1137/37/12/124103, \texttt{arXiv:1306.0335}.
+
+\bibitem{PelissettoVicari02}
+A.~Pelissetto and E.~Vicari,
+\emph{Critical Phenomena and Renormalization-Group Theory},
+Phys.\ Rep.\ \textbf{368} (2002), 549--727, doi:10.1016/S0370-1573(02)00219-3, \texttt{arXiv:cond-mat/0012164}.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Table of Notation}\label{sec:notation}
+
+Every recurring symbol and named convention used in the manuscript is listed below, with separate entries where the same letter denotes distinct objects across sections.
+
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Definition \\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Definition \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$d$, $\alpha$, $p$, $K(x)$, $\kappa$, $r$ & Dimension, decay exponent, $d+\alpha$, pair coupling, tail amplitude, and $|x|$ & \hyperref[sec:cubic]{Sec.~\ref*{sec:cubic}} & \hyperref[eq:K_bound]{Eq.~(\ref*{eq:K_bound})} \\
+$\sigma_i$, $U_j$, $G(x)$, $\chi$, $S(k)$, $u_j$ & Ising spin, $j$-spin cumulant, covariance, susceptibility, structure factor, and cumulant sum & \hyperref[sec:cubic]{Sec.~\ref*{sec:cubic}} & \hyperref[eq:K_bound]{Eq.~(\ref*{eq:K_bound})} \\
+$Q(x)$, $D(x)$, $Z_A$, $M_n$ & Convolution inverse of $G$, residual $Q+K$, current sum, and anchored cumulant norm & \hyperref[sec:cubic]{Sec.~\ref*{sec:cubic}} & \hyperref[eq:crude_cum]{Eq.~(\ref*{eq:crude_cum})} \\
+$R$, $G_R$, $Q_R$, $T$, $\tau$, $m$, $B_l$, $F_R$ & Cutoff range, truncated covariance/inverse, tail $K\one_{|x|>R}$, $\|T\|_1$, Taylor degree, bridgeless block, and vertex & \hyperref[sec:cubic]{Sec.~\ref*{sec:cubic}} & \hyperref[eq:D_bridgeless]{Eq.~(\ref*{eq:D_bridgeless})} \\
+$A$, $\rho$, $C_L$, $\calP_{m,L}$, $w_m$, $I_{m,b}$ & Cubic amplitude $u_4^2/(6\chi^2)$, $2d+3\alpha$, odd cube, difference filter, weight, and integral & \hyperref[sec:torus]{Sec.~\ref*{sec:torus}} & \hyperref[eq:PmL_def]{Eq.~(\ref*{eq:PmL_def})} \\
+$c_\alpha$, $b_{2\alpha}$, $C_\alpha$, $\Pi_L$, $m_L$, $M_L$, $F$ & Ordinary tail integrals/ratio, periodization, missing linear/quadratic mass, and summed $U_4$ & \hyperref[sec:torus]{Sec.~\ref*{sec:torus}} & \hyperref[eq:Calpha_def]{Eq.~(\ref*{eq:Calpha_def})} \\
+$B_J$, $q$, $E_j$, $B_L^{\mathrm{est}}$, $X_L$, $H_L$ & Bare curvature, $2\pi/L$, mode residuals, curvature/susceptibility/amplitude estimators & \hyperref[sec:torus]{Sec.~\ref*{sec:torus}} & \hyperref[cor:threemode]{Cor.~\ref*{cor:threemode}} \\
+$a$, $c_9$, $h_9$, $b(k)$, $B$, $W(k)$, $W_j$ & $\pi^2\kappa$, $10!/2$, $A\kappa^3/c_9$, regular inverse, curvature matrix, and rationalized multiplier & \hyperref[sec:cauchy]{Sec.~\ref*{sec:cauchy}} & \hyperref[eq:W_def]{Eq.~(\ref*{eq:W_def})} \\
+$\phi$, $s$, $X_s$, $J^0$, $H_J$, $L_0$, $\calO$ & Smooth cutoff, decay exponent, decay class, $|x|^{-4}$ kernel, Taylor map, core radius, and target ball & \hyperref[sec:cauchy]{Sec.~\ref*{sec:cauchy}} & \hyperref[eq:cusp_fourier]{Eq.~(\ref*{eq:cusp_fourier})} \\
+$J_t$, $U_m$, $e_m$, $B_0$, $C_0$, $t_\kappa$ & Tuned kernel, slice sum, Poisson residual, Cauchy constants, and zero-crossing coupling & \hyperref[sec:cauchy]{Sec.~\ref*{sec:cauchy}} & \hyperref[eq:tkappa]{Eq.~(\ref*{eq:tkappa})} \\
+$Z_t(r)$ & Axial convolution excess $(J_t * J_t)(r e_1) - 2(\sum_x J_t(x)) J_t(r e_1)$ & \hyperref[sec:cauchy]{Sec.~\ref*{sec:cauchy}} & \hyperref[def:Zt]{Def., p.~\pageref*{def:Zt}} \\
+$\calV$, $V(a)$, $v$, $D_R$, $V_R$, $\mu$, $P_R$ & Amputated $4$-point vertex, anchored array, mass $u_4/\chi^4$, truncated $D/V$, $d+2\alpha$, and resolvent & \hyperref[sec:vertex]{Sec.~\ref*{sec:vertex}} & \hyperref[eq:V_decay]{Eq.~(\ref*{eq:V_decay})} \\
+$g$, $f_j$, $H(n)$, $M$, $T_j$, $R_4$, $W^+$ & $\chi^2\kappa$, spin harmonics, $f_2(n)$, vertex moment, inverse terms, $4$-spin ratio, and $C^{12}$ multiplier & \hyperref[sec:vertex]{Sec.~\ref*{sec:vertex}} & \hyperref[eq:D16]{Eq.~(\ref*{eq:D16})} \\
+$B(x)$, $B_L(x)$, $Y_j$, $w(t)$, $w_L$, $J_e$, $Z_k$ & Marginal vertex kernel, torus version, $1 - R_{4,L}$, filter weights, bias integral, and spin mode & \hyperref[sec:vertex]{Sec.~\ref*{sec:vertex}} & \hyperref[eq:B_tail]{Eq.~(\ref*{eq:B_tail})} \\
+$b$, $d_*$, $m$, $P$, $\calT$, $C(\mu)$, $\calA_L$ & $2p$, $v^3 g^5/4$, even Taylor degree, spin proxy, subtraction, matching constant, and scattering ratio & \hyperref[sec:cancel17]{Sec.~\ref*{sec:cancel17}} & \hyperref[eq:Cmu_law]{Eq.~(\ref*{eq:Cmu_law})} \\
+$M_j(a, b)$, $W_x$, $\calC$, $s_\theta$, $S_j$ & $3$-slot cumulant marginals, restricted $4$-spin kernel, limit array, and Lee--Yang root sums & \hyperref[sec:cancel17]{Sec.~\ref*{sec:cancel17}} & \hyperref[eq:u6_rec]{Eq.~(\ref*{eq:u6_rec})} \\
+$X$, $Y$, $\calJ(h)$, $\calC(h)$ & Unit-variance block variables and two-block fifth/third-order responses & \hyperref[sec:cancel17]{Sec.~\ref*{sec:cancel17}} & \hyperref[eq:twoblock]{Eq.~(\ref*{eq:twoblock})} \\
+$m_j$, $W(h)$, $S_\pm$, $H(t)$ & Isolated middle moments, $4$-spin inverse slope, and collective cube mode residual & \hyperref[sec:cancel17]{Sec.~\ref*{sec:cancel17}} & \hyperref[eq:fourspin_W]{Eq.~(\ref*{eq:fourspin_W})} \\
+\end{longtable}
+
+\end{document}

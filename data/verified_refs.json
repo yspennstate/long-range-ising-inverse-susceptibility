@@ -1,0 +1,242 @@
+{
+  "arxiv": {
+    "2101.01711": {
+      "id": "2101.01711v3",
+      "title": "Quantitative disorder effects in low-dimensional spin systems",
+      "authors": [
+        "Paul Dario",
+        "Matan Harel",
+        "Ron Peled"
+      ],
+      "published": "2021-01-05",
+      "journal_ref": "",
+      "doi": ""
+    },
+    "2405.17353": {
+      "id": "2405.17353v2",
+      "title": "The torus plateau for the high-dimensional Ising model",
+      "authors": [
+        "Yucheng Liu",
+        "Romain Panis",
+        "Gordon Slade"
+      ],
+      "published": "2024-05-27",
+      "journal_ref": "Commun. Math. Phys. 406, 159 (2025)",
+      "doi": "10.1007/s00220-025-05321-6"
+    },
+    "2609.28282": {
+      "id": "2609.28282v1",
+      "title": "Computation of anisotropic singular sums from high-order derivatives of Epstein zeta functions",
+      "authors": [
+        "Andreas A. Buchheit",
+        "Jonathan K. Busse"
+      ],
+      "published": "2026-09-23",
+      "journal_ref": "",
+      "doi": ""
+    },
+    "2610.22835": {
+      "id": "2610.22835v1",
+      "title": "Normal approximation for total magnetization in subcritical long-range Ising models",
+      "authors": [
+        "Song-Hao Liu",
+        "Qi-Man Shao",
+        "Yang Xie",
+        "Jing-Yu Xu"
+      ],
+      "published": "2026-10-16",
+      "journal_ref": "",
+      "doi": ""
+    },
+    "2007.00116": {
+      "id": "2007.00116v2",
+      "title": "Sharp asymptotics of correlation functions in the subcritical long-range random-cluster and Potts models",
+      "authors": [
+        "Yacine Aoun"
+      ],
+      "published": "2020-06-30",
+      "journal_ref": "Electronic Communications in Probability, 2021",
+      "doi": "10.1214/21-ECP390"
+    },
+    "0809.3087": {
+      "id": "0809.3087v1",
+      "title": "The Lee-Yang and P\u00f3lya-Schur Programs. II. Theory of Stable Polynomials and Applications",
+      "authors": [
+        "Julius Borcea",
+        "Petter Br\u00e4nd\u00e9n"
+      ],
+      "published": "2008-09-18",
+      "journal_ref": "Comm. Pure Appl. Math. 62 (2009), no. 12, 1595-1631",
+      "doi": "10.1002/cpa.20295"
+    },
+    "2306.11887": {
+      "id": "2306.11887v2",
+      "title": "Emergence of fractional Gaussian free field correlations in subcritical long-range Ising models",
+      "authors": [
+        "Trishen S. Gunaratnam",
+        "Romain Panis"
+      ],
+      "published": "2023-06-20",
+      "journal_ref": "",
+      "doi": ""
+    },
+    "2605.15545": {
+      "id": "2605.15545v1",
+      "title": "Crossover from subcritical to critical decay: random walk, self-avoiding walk, percolation",
+      "authors": [
+        "Yucheng Liu",
+        "Gordon Slade"
+      ],
+      "published": "2026-05-15",
+      "journal_ref": "",
+      "doi": ""
+    },
+    "2508.15666": {
+      "id": "2508.15666v2",
+      "title": "Cluster Expansion and Decay of Correlations for Multidimensional Long-Range Ising Models",
+      "authors": [
+        "Lucas Affonso",
+        "Rodrigo Bissacot",
+        "Jo\u00e3o Maia",
+        "Jo\u00e3o F. Rodrigues",
+        "Kelvyn Welsch"
+      ],
+      "published": "2025-08-21",
+      "journal_ref": "",
+      "doi": ""
+    },
+    "2412.16317": {
+      "id": "2412.16317v2",
+      "title": "Computation and properties of the Epstein zeta function with applications to quantum systems",
+      "authors": [
+        "Andreas A. Buchheit",
+        "Jonathan Busse",
+        "Ruben Gutendorf"
+      ],
+      "published": "2024-12-20",
+      "journal_ref": "",
+      "doi": ""
+    },
+    "1306.0335": {
+      "id": "1306.0335v1",
+      "title": "Cumulants in the 3-dimensional Ising, O(2) and O(4) spin models",
+      "authors": [
+        "Xue Pan",
+        "Lizhu Chen",
+        "X. S. Chen",
+        "Yuanfang Wu"
+      ],
+      "published": "2013-06-03",
+      "journal_ref": "",
+      "doi": "10.1088/1674-1137/37/12/124103"
+    },
+    "2502.12104": {
+      "id": "2502.12104v3",
+      "title": "High-dimensional long-range statistical mechanical models have random walk correlation functions",
+      "authors": [
+        "Yucheng Liu"
+      ],
+      "published": "2025-02-17",
+      "journal_ref": "Electron. J. Probab. 30, 192 (2025)",
+      "doi": "10.1214/25-EJP1458"
+    },
+    "2102.10941": {
+      "id": "2102.10941v1",
+      "title": "Singular Euler-Maclaurin expansion on multidimensional lattices",
+      "authors": [
+        "Andreas A. Buchheit",
+        "Torsten Ke\u00dfler"
+      ],
+      "published": "2021-02-22",
+      "journal_ref": "",
+      "doi": "10.1088/1361-6544/ac73d0"
+    },
+    "cond-mat/0012164": {
+      "id": "cond-mat/0012164v6",
+      "title": "Critical Phenomena and Renormalization-Group Theory",
+      "authors": [
+        "Andrea Pelissetto",
+        "Ettore Vicari"
+      ],
+      "published": "2000-12-10",
+      "journal_ref": "Phys.Rept.368:549-727,2002",
+      "doi": "10.1016/S0370-1573(02)00219-3"
+    },
+    "2404.14307": {
+      "id": "2404.14307v1",
+      "title": "One Trillion True Random Bits Generated with a Field Programmable Gate Array Actuated Magnetic Tunnel Junction",
+      "authors": [
+        "Andre Dubovskiy",
+        "Troy Criss",
+        "Ahmed Sidi El Valli",
+        "Laura Rehm",
+        "Andrew D. Kent",
+        "Andrew Haas"
+      ],
+      "published": "2024-04-22",
+      "journal_ref": "IEEE Magnetics Letters 2024",
+      "doi": "10.1109/LMAG.2024.3416091"
+    },
+    "2605.21438": {
+      "id": "2605.21438v2",
+      "title": "A random walk approach to high-dimensional critical phenomena",
+      "authors": [
+        "Hugo Duminil-Copin",
+        "Aman Markar",
+        "Romain Panis",
+        "Gordon Slade"
+      ],
+      "published": "2026-05-20",
+      "journal_ref": "",
+      "doi": ""
+    }
+  },
+  "crossref_bfl82": {},
+  "dubovskiy2404_verbatim": [
+    "p1: One Trillion True Random Bits Generated with a Field Programmable Gate Array",
+    "p1: Actuated Magnetic Tunnel Junction",
+    "p1: that perpendicular nanopillar magnetic tunnel junctions (pMTJs) can produce true random bits when actuated with short",
+    "p1: pulses. However, our implementation used high-end and expensive electronics, such as a high bandwidth arbitrary",
+    "p1: increase the speed of true random number generation (TRNG) of our stochastic actuated pMTJs (SMART-pMTJs) using",
+    "p1: Field Programmable Gate Arrays (FPGAs), demonstrating the generation of over 1012 bits at rates exceeding 10Mb/s. The",
+    "p1: resulting bitstreams pass the NIST Statistical Test Suite for randomness with only one XOR operation. In addition to a",
+    "p1: hundred-fold reduction in the setup cost and a thousand-fold increase in bitrate, the advancement includes simplifying and",
+    "p1: optimizing random bit generation with a custom-designed analog daughter board to interface an FPGA and SMART-pMTJ.",
+    "p1: The resulting setup further enables FPGA at-speed processing of MTJ data for stochastic modeling and cryptography.",
+    "p1: Index Terms\u2014 Spin electronics, magnetic tunnel junction, FPGA, probabilistic computing, p-bits.",
+    "p1: simulations [Harrison 2010]. The acquisition of probabilistic bits, or",
+    "p1: p-bits, needed for these uses can be a technical challenge of its own.",
+    "p1: RANDOM BiTSTREAM TO PC",
+    "p1: A custom-designed circuit interfaces an FPGA to a pMTJ.",
+    "p1: A DAC is used to apply a reset (R)-verify (V)-write (W)-measure (M)",
+    "p1: pulse sequence, and a transimpedance amplifier converts the current",
+    "p1: flow through the MTJ into a voltage input. The current flow during",
+    "p1: the measurement pulse is used to create a sequence of 0s and 1s",
+    "p1: that are queued and sent to a computer. A schematic of the pMTJ is",
+    "p1: shown on the right. It consists of a reference layer (RL), a tunnel barrier",
+    "p1: A device known as a magnetic tunnel junction (MTJ) can trans-",
+    "p2: The FPGA controls voltages from the DACs via analog",
+    "p2: switches based on the pulse timings. These voltages are added and",
+    "p2: electrical signals. Additionally, MTJs can be seamlessly incorporated",
+    "p2: use of MTJs with a superparamagnetic layer for the purpose of",
+    "p2: In contrast to superparamagnetic MTJs, Rehm et al. showed that",
+    "p2: stable perpendicularly magnetized MTJs (pMTJs) (Eb \u224839kT)",
+    "p2: actuated by pulses to be an excellent alternative approach to TRNG",
+    "p2: [Rehm 2023]. Using a stochastic write pulse with a switching prob-",
+    "p2: ability P of close to 50% to generate each bit results in a stream of",
+    "p2: true random bits, much like a series of coin flips results in a stream",
+    "p2: of heads or tails. The generated bit stream can be much less sensitive",
+    "p2: was denoted a stochastic magnetic actuated random transducer, or",
+    "p2: optimization, and dramatic acceleration of the random bit generation",
+    "p2: array (FPGA) and a custom-designed analog daughter board to",
+    "p2: interface the FPGA with the SMART-pMTJ.",
+    "p2: To generate random bits with MTJs, we used a custom FPGA",
+    "p2: daughter board and associated FPGA (Intel Cyclone 10 GX FPGA,",
+    "p2: we create and send voltage pulses across the junction. The pulses are",
+    "p2: created from a custom voltage source by toggling analog switches",
+    "p2: (part # SN74AUC2G66DCTR) controlled by the FPGA with a cyclic",
+    "p2: state machine in Verilog. Since the FPGA itself can only output",
+    "p2: constant voltage sources with an 8-channel, 12-bit digital-to-analog",
+    "p2: pulses. Four voltages are inverted with an additional amplifier stage"
+  ]
+}
