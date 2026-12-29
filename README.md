@@ -19,7 +19,7 @@ For ferromagnetic Ising models on $\mathbb{Z}^d$ with power-law pair couplings $
 ## Repository Contents
 
 - `tex/main.tex` — Complete self-contained LaTeX manuscript (12 Theorems, 1 Lemma, 4 Corollaries, 2 Propositions, linked Table of Notation).
-- `tex/main.pdf` — Compiled manuscript.
+- [`tex/main.pdf`](tex/main.pdf) — Compiled manuscript.
 - `tex/figures/*.pdf` — Six vector PDF figures regenerated from `code/verify_and_plot.py`.
 - `code/verify_and_plot.py` — Independent 60-digit `python-flint` ARB, exact $2^{16}$-state Walsh, 27-spin transfer-matrix, 3D Cauchy lattice-sum, Lee–Yang root, Markov protocol, and 3D FK cluster Monte Carlo verification and figure-generation script.
 - `data/verification_summary.json` — Machine-readable summary of all ARB certificates and numerical checks.
